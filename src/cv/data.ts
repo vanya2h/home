@@ -21,8 +21,8 @@ export const experiences: ExperienceItem[] = [
     description:
       "Working in the Onboarding and AI Experience team on the product surfaces new customers meet first. Owning solution design and hands-on implementation for onboarding flows, and designing AI-driven experiences that shorten time-to-activation for business clients.",
     responsibilities: [
-      "Designed and implemented end-to-end onboarding flows across a micro-frontend architecture",
-      "Designed AI systems for the product — assistant flows, prompt and context pipelines, and their integration into the client application",
+      "Built and shipped end-to-end onboarding flows across a micro-frontend architecture",
+      "Architected AI systems for the product — assistant flows, prompt and context pipelines, and their integration into the client application",
       "Drove technical design from proposal to rollout, aligning product, design, and backend on the approach",
       "Improved reliability and performance of onboarding-critical paths, backed by E2E and unit coverage",
     ],
@@ -39,9 +39,9 @@ export const experiences: ExperienceItem[] = [
     description:
       "Building infrastructure for RWA tokenization on EVM blockchains, based on a proprietary data standard ERC-7208. Grew the protocol to $200 TTV while delivering an integrator API, investor panel and whitelabel solution for RWA issuers.",
     responsibilities: [
-      "Architected and implemented the main client application from the ground up",
+      "Architected and delivered the main client application from the ground up",
       "Built backend services and REST APIs powering investor and issuer workflows",
-      "Designed a decentralized protocol and shipped a public SDK for third-party integrators",
+      "Created a decentralized protocol and shipped a public SDK for third-party integrators",
       "Set up blockchain indexing infrastructure to track on-chain asset activity in real time",
     ],
     techStack: [
@@ -70,7 +70,7 @@ export const experiences: ExperienceItem[] = [
     responsibilities: [
       "Designed and implemented the frontend architecture powering the core marketplace",
       "Hired, mentored, and led the frontend team through rapid company growth",
-      "Integrated five blockchain ecosystems (Ethereum, Solana, Tezos, Aptos, Flow) into a unified UI",
+      "Unified five blockchain ecosystems (Ethereum, Solana, Tezos, Aptos, Flow) into a single UI",
       "Co-authored the Rarible SDK, adopted by 60+ third-party integrators",
       "Established full E2E test coverage, significantly reducing regressions across releases",
     ],
@@ -105,7 +105,7 @@ export const experiences: ExperienceItem[] = [
       "Engineered a cross-platform architecture sharing code between mobile and web",
       "Built a custom animated video player with smooth playback and transitions",
       "Optimized the video streaming backend to reduce latency and buffering",
-      "Implemented full E2E test coverage with Cypress to ensure release stability",
+      "Set up full E2E test coverage with Cypress to ensure release stability",
     ],
     techStack: [
       "React Native",
@@ -129,7 +129,7 @@ export const experiences: ExperienceItem[] = [
       "Built a platform for launching ICOs on Ethereum, facilitating over $20M in total funds raised across hosted projects.",
     responsibilities: [
       "Architected the client-side Web3 layer handling wallet connections and transaction signing",
-      "Integrated IPFS for decentralized content storage and embedded wallet flows",
+      "Incorporated IPFS for decentralized content storage and embedded wallet flows",
       "Built token sale dashboards giving issuers real-time visibility into fundraising progress",
     ],
     techStack: ["React", "CSS Modules", "web3.js", "Webpack", "Express.js (BFF)", "MetaMask"],
@@ -146,7 +146,7 @@ export const experiences: ExperienceItem[] = [
       "Developed an online education platform for building courses, presentations, and live streams, reaching 1,000 daily active users at peak.",
     responsibilities: [
       "Built interactive presentation editors using React and Canvas",
-      "Implemented live streaming pipeline with WebRTC, WebSockets, and FFmpeg",
+      "Built a live streaming pipeline with WebRTC, WebSockets, and FFmpeg",
       "Developed content monetization features enabling creators to earn from courses",
       "Designed scalable cloud architecture on AWS to handle growing user traffic",
     ],

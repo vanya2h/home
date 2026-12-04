@@ -24,281 +24,255 @@ Font.register({
   ],
 });
 
-const colors = {
+const c = {
   primary: "#373fb0",
   text: "#1a1a1a",
-  textMuted: "#555555",
-  border: "#d4d4d4",
-  sectionLine: "#0033ff",
-  white: "#ffffff",
+  muted: "#555555",
+  border: "#1a1a1a",
 };
 
 const s = StyleSheet.create({
   page: {
     fontFamily: "Inter",
     fontSize: 9.5,
-    color: colors.text,
-    padding: "36 44",
+    color: c.text,
+    paddingVertical: 40,
+    paddingHorizontal: 48,
     lineHeight: 1.4,
   },
 
-  // Header
+  // ── Header ──
   headerRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
-    marginBottom: 4,
   },
-  header: {
+  headerLeft: {
     flex: 1,
   },
   name: {
     fontFamily: "BBH Bartle",
     fontSize: 22,
     letterSpacing: 0.5,
-    color: colors.primary,
+    color: c.text,
+    textTransform: "uppercase",
   },
-  subtitle: {
-    fontSize: 10,
-    fontWeight: 600,
-    color: colors.primary,
-    marginTop: 16,
+  titleLine: {
+    fontSize: 11,
+    fontWeight: 700,
   },
-  relocation: {
-    fontSize: 9,
-    fontWeight: 600,
-    color: colors.textMuted,
+  circle: {
+    width: 36,
+    height: 36,
+    backgroundColor: c.text,
     marginTop: 4,
   },
   contactRow: {
     flexDirection: "row",
-    gap: 6,
-    marginTop: 4,
-    fontSize: 8.5,
-    color: colors.textMuted,
+    alignItems: "center",
+    fontSize: 9,
+    color: c.muted,
+    marginBottom: 10,
+    flexWrap: "wrap",
   },
   contactLink: {
-    fontSize: 8.5,
-    color: colors.primary,
+    fontSize: 9,
+    color: c.text,
     textDecoration: "none",
   },
-  contactSeparator: {
-    color: colors.border,
+  contactSep: {
+    color: c.muted,
+    paddingHorizontal: 5,
   },
 
-  // Section headings — centered with colored underline
-  sectionHeadingWrap: {
-    marginTop: 14,
+  // ── Section headings ──
+  sectionWrap: {
+    borderBottomWidth: 1,
+    borderBottomColor: c.border,
+    paddingBottom: 2,
+    marginTop: 12,
     marginBottom: 6,
   },
-  sectionHeading: {
-    fontSize: 10,
+  sectionLabel: {
+    fontSize: 10.5,
     fontWeight: 700,
-    color: colors.primary,
     textTransform: "uppercase",
-    letterSpacing: 1,
+    letterSpacing: 0.8,
+    color: c.text,
   },
 
-  // Profile summary
-  profileText: {
+  // ── Summary ──
+  paragraph: {
     fontSize: 9.5,
-    lineHeight: 1.5,
-    textAlign: "justify",
-    marginBottom: 10,
+    lineHeight: 1.55,
+    marginBottom: 4,
   },
   bold: {
     fontWeight: 700,
   },
 
-  // Core competencies — bullet list
-  competencyItem: {
-    flexDirection: "row",
-    gap: 6,
-    marginBottom: 1.5,
-    fontSize: 9.5,
-  },
-
-  // Skills
-  skillRow: {
-    flexDirection: "column",
-    gap: 2,
-    fontSize: 9,
-    marginBottom: 6,
-  },
-  skillLabel: {
-    fontWeight: 700,
-    fontSize: 9,
-  },
-
-  // Experience
-  experienceItem: {
+  // ── Experience ──
+  expItem: {
     marginBottom: 10,
   },
-  experienceHeader: {
+  expHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
   },
-  role: {
-    fontSize: 10.5,
+  expTitle: {
+    fontSize: 10,
     fontWeight: 700,
+    flex: 1,
   },
   period: {
     fontSize: 9,
-    color: colors.textMuted,
-    marginTop: 2,
+    color: c.muted,
+    marginLeft: 8,
+    flexShrink: 0,
   },
   companyLine: {
-    flexDirection: "row",
-    gap: 4,
+    fontSize: 9,
+    color: c.muted,
     marginBottom: 3,
-  },
-  companyLink: {
-    fontSize: 9,
-    color: colors.primary,
-    fontWeight: 600,
-    textDecoration: "none",
-  },
-  companyLocation: {
-    fontSize: 9,
-    color: colors.textMuted,
   },
   description: {
     fontSize: 9.5,
-    marginBottom: 3,
     lineHeight: 1.5,
+    marginBottom: 3,
   },
-  responsibilityItem: {
+  bulletRow: {
     flexDirection: "row",
-    gap: 6,
-    marginBottom: 1.5,
-    paddingLeft: 2,
+    gap: 5,
+    marginBottom: 2,
+    paddingLeft: 4,
   },
-  bullet: {
-    fontSize: 9.5,
-  },
-  responsibilityText: {
+  bulletText: {
     fontSize: 9.5,
     flex: 1,
     lineHeight: 1.4,
   },
   techStack: {
     fontSize: 8.5,
-    color: colors.textMuted,
-    marginTop: 3,
-  },
-  techStackLabel: {
-    fontWeight: 600,
-    color: colors.textMuted,
+    color: c.muted,
+    marginTop: 2,
   },
 
-  // Circle accent
-  circle: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: colors.primary,
+  // ── Skills ──
+  skillRow: {
+    marginBottom: 4,
+    fontSize: 9.5,
+    lineHeight: 1.5,
+  },
+
+  // ── Education ──
+  eduTitle: {
+    fontSize: 10,
+    fontWeight: 700,
+    flex: 1,
+  },
+  eduSchool: {
+    fontSize: 9.5,
+    color: c.muted,
+    marginTop: 1,
   },
 });
 
-const coreCompetencies = [
-  "Product design + engineering from 0 — takes an idea from blank canvas to shipped product, owning architecture, UI/UX decisions, and implementation end-to-end",
-  "Strong visual design sensibility — shapes product direction as both engineer and designer, ensuring what ships is polished and trustworthy",
-  "Deep Web3 expertise — EVM/Ethereum-first, fluent in DeFi protocols, tokenization standards, smart contract integrations, and on-chain infrastructure",
-  "TypeScript-first, SOLID-principled — combines functional-reactive programming and pragmatic OOP to keep codebases lean and easy to extend",
-  "AI-augmented development — deeply integrated AI tooling into my daily workflow, using it as a core part of how I design, write, and review code — significantly multiplying output without sacrificing quality or judgment",
-];
-
 export function CvPdfDocument() {
   return (
-    <Document title="Ivan — Senior Fullstack Engineer CV" author="Ivan (Vanya2h)">
+    <Document title="Ivan K. — Senior Fullstack Engineer" author="Ivan K.">
       <Page size="A4" style={s.page}>
-        {/* Header */}
+        {/* ── Header ── */}
         <View style={s.headerRow}>
-          <View style={s.header}>
-            <Text style={s.name}>Ivan K.</Text>
-            <Text style={s.subtitle}>Senior Fullstack Engineer | Tech Lead | Product Builder</Text>
-            <Text style={s.relocation}>Ready for relocation to US</Text>
+          <View style={s.headerLeft}>
+            <View style={{ height: 36 }}>
+              <Text style={s.name}>Ivan K.</Text>
+            </View>
+            <View style={{ marginBottom: 6 }}>
+              <Text style={s.titleLine}>Senior Fullstack Engineer · Tech Lead · Product Builder</Text>
+            </View>
+            <View style={s.contactRow}>
+              <Link src="https://linkedin.com/in/koryakovtsev" style={s.contactLink}>
+                linkedin.com/in/koryakovtsev
+              </Link>
+              <Text style={s.contactSep}>|</Text>
+              <Link src="mailto:hi@vanya2h.me" style={s.contactLink}>
+                hi@vanya2h.me
+              </Link>
+              <Text style={s.contactSep}>|</Text>
+              <Text>Ready for relocation to US</Text>
+            </View>
           </View>
           <View style={s.circle} />
         </View>
 
-        {/* Profile Summary */}
-        <SectionHeading>Profile Summary</SectionHeading>
-        <View>
-          <Text style={s.profileText}>
-            Senior fullstack developer and full-cycle product builder with{" "}
-            <Text style={s.bold}>10+ years of experience</Text> taking apps from concept to production. Founding
-            engineer at startups that raised $17M, working in DeFi since 2017 with an Ethereum/EVM focus.
-          </Text>
-          <Text style={s.profileText}>
-            Currently in fintech at Finom, owning onboarding and AI-driven experiences for a European business banking
-            platform. Built RWA tokenization infrastructure to $200M TVL at Evergon (2024-2026). Founding engineer and
-            Head of Frontend at Rarible (2019-2024): 5 blockchain ecosystems, 100K daily active users, and an SDK
-            adopted by 100+ partners.
-          </Text>
-        </View>
+        {/* ── Summary ── */}
+        <SectionHeading>Summary</SectionHeading>
+        <Text style={s.paragraph}>
+          Senior fullstack developer and full-cycle product builder with{" "}
+          <Text style={s.bold}>10+ years of experience</Text> taking apps from concept to production. Founding engineer
+          at startups that raised $17M, working in DeFi since 2017 with an Ethereum/EVM focus.
+        </Text>
+        <Text style={s.paragraph}>
+          Currently in fintech at Finom, owning onboarding and AI-driven experiences for a European business banking
+          platform. Built RWA tokenization infrastructure to $200M TVL at Evergon (2024–2026). Founding engineer and
+          Head of Frontend at Rarible (2019–2024): 5 blockchain ecosystems, 100K daily active users, and an SDK adopted
+          by 100+ partners.
+        </Text>
 
-        {/* Core Competencies */}
-        <SectionHeading>Core Competencies</SectionHeading>
-        <View>
-          {coreCompetencies.map((item, i) => (
-            <View key={i} style={s.competencyItem}>
-              <Text>•</Text>
-              <Text>{item}</Text>
-            </View>
-          ))}
-        </View>
-
-        {/* Skills */}
-        <SectionHeading>Skills</SectionHeading>
-
-        <View style={s.skillRow}>
-          <Text>
-            <Text style={s.bold}>Languages & Frameworks:</Text> {skills.frontend}
-          </Text>
-        </View>
-        <View style={s.skillRow}>
-          <Text>
-            <Text style={s.bold}>Blockchain:</Text> {skills.dapps}
-          </Text>
-        </View>
-        <View style={s.skillRow}>
-          <Text>
-            <Text style={s.bold}>Backend & Infra:</Text> {skills.backend}, {skills.infrastructure}
-          </Text>
-        </View>
-
-        {/* Professional Experience */}
+        {/* ── Professional Experience ── */}
         <SectionHeading>Professional Experience</SectionHeading>
         {experiences.map((exp) => (
-          <View key={exp.company.name} style={s.experienceItem} wrap={false}>
-            <View style={s.experienceHeader}>
-              <Text style={s.role}>{exp.role}</Text>
+          <View key={exp.company.name} style={s.expItem} wrap={false}>
+            <View style={s.expHeader}>
+              <Text style={s.expTitle}>
+                {exp.role} — {exp.company.name}
+              </Text>
               <Text style={s.period}>{exp.period}</Text>
             </View>
-            <View style={s.companyLine}>
-              <Link src={exp.company.href} style={s.companyLink}>
-                {exp.company.name}
-              </Link>
-              <Text style={s.companyLocation}>- remote</Text>
-            </View>
             <Text style={s.description}>{exp.description}</Text>
-            {exp.responsibilities &&
-              exp.responsibilities.map((item, i) => (
-                <View key={i} style={s.responsibilityItem}>
-                  <Text style={s.bullet}>•</Text>
-                  <Text style={s.responsibilityText}>{item}</Text>
-                </View>
-              ))}
+            {exp.responsibilities?.map((item, i) => (
+              <View key={i} style={s.bulletRow}>
+                <Text>•</Text>
+                <Text style={s.bulletText}>{item}</Text>
+              </View>
+            ))}
             {exp.techStack && exp.techStack.length > 0 && (
-              <Text style={s.techStack}>
-                <Text style={s.techStackLabel}>Technologies: </Text>
-                {exp.techStack.join(", ")}
-              </Text>
+              <Text style={s.techStack}>Technologies: {exp.techStack.join(", ")}</Text>
             )}
           </View>
         ))}
+
+        {/* ── Skills ── */}
+        <SectionHeading>Skills</SectionHeading>
+        <View style={s.skillRow}>
+          <Text>
+            <Text style={s.bold}>Languages & Frameworks: </Text>
+            {skills.frontend}
+          </Text>
+        </View>
+        <View style={s.skillRow}>
+          <Text>
+            <Text style={s.bold}>Blockchain: </Text>
+            {skills.dapps}
+          </Text>
+        </View>
+        <View style={s.skillRow}>
+          <Text>
+            <Text style={s.bold}>Backend & Infra: </Text>
+            {skills.backend}, {skills.infrastructure}
+          </Text>
+        </View>
+
+        {/* ── Education ── */}
+        <SectionHeading>Education</SectionHeading>
+        <View>
+          <View style={s.expHeader}>
+            <Text style={s.eduTitle}>Undergraduate · Bachelor of Computer Science</Text>
+            <Text style={s.period}>2013 — 2016</Text>
+          </View>
+          <Text style={s.eduSchool}>Kostroma State Technology University</Text>
+        </View>
       </Page>
     </Document>
   );
@@ -306,8 +280,8 @@ export function CvPdfDocument() {
 
 function SectionHeading({ children }: { children: string }) {
   return (
-    <View style={s.sectionHeadingWrap}>
-      <Text style={s.sectionHeading}>{children}</Text>
+    <View style={s.sectionWrap}>
+      <Text style={s.sectionLabel}>{children}</Text>
     </View>
   );
 }
