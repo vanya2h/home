@@ -37,7 +37,7 @@ export const experiences: ExperienceItem[] = [
     role: "Fullstack Engineer / Tech Lead",
     period: "2024 — 2026",
     description:
-      "Building infrastructure for RWA tokenization on EVM blockchains, based on a proprietary data standard ERC-7208. Grew the protocol to $200 TTV while delivering an integrator API, investor panel and whitelabel solution for RWA issuers.",
+      "Building infrastructure for RWA tokenization on EVM blockchains, based on a proprietary data standard ERC-7208. Grew the protocol to $145M TTV while delivering an integrator API, investor panel and whitelabel solution for RWA issuers.",
     responsibilities: [
       "Architected and delivered the main client application from the ground up",
       "Built backend services and REST APIs powering investor and issuer workflows",

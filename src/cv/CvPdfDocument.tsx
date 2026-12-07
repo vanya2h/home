@@ -42,14 +42,6 @@ const s = StyleSheet.create({
   },
 
   // ── Header ──
-  headerRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-  },
-  headerLeft: {
-    flex: 1,
-  },
   name: {
     fontFamily: "BBH Bartle",
     fontSize: 22,
@@ -60,12 +52,6 @@ const s = StyleSheet.create({
   titleLine: {
     fontSize: 11,
     fontWeight: 700,
-  },
-  circle: {
-    width: 36,
-    height: 36,
-    backgroundColor: c.text,
-    marginTop: 4,
   },
   contactRow: {
     flexDirection: "row",
@@ -183,27 +169,22 @@ export function CvPdfDocument() {
     <Document title="Ivan K. — Senior Fullstack Engineer" author="Ivan K.">
       <Page size="A4" style={s.page}>
         {/* ── Header ── */}
-        <View style={s.headerRow}>
-          <View style={s.headerLeft}>
-            <View style={{ height: 36 }}>
-              <Text style={s.name}>Ivan K.</Text>
-            </View>
-            <View style={{ marginBottom: 6 }}>
-              <Text style={s.titleLine}>Senior Fullstack Engineer · Tech Lead · Product Builder</Text>
-            </View>
-            <View style={s.contactRow}>
-              <Link src="https://linkedin.com/in/koryakovtsev" style={s.contactLink}>
-                linkedin.com/in/koryakovtsev
-              </Link>
-              <Text style={s.contactSep}>|</Text>
-              <Link src="mailto:hi@vanya2h.me" style={s.contactLink}>
-                hi@vanya2h.me
-              </Link>
-              <Text style={s.contactSep}>|</Text>
-              <Text>Ready for relocation to US</Text>
-            </View>
-          </View>
-          <View style={s.circle} />
+        <View style={{ height: 36 }}>
+          <Text style={s.name}>Ivan K.</Text>
+        </View>
+        <View style={{ marginBottom: 6 }}>
+          <Text style={s.titleLine}>Senior Fullstack Engineer · Tech Lead · Product Builder</Text>
+        </View>
+        <View style={s.contactRow}>
+          <Link src="https://linkedin.com/in/koryakovtsev" style={s.contactLink}>
+            linkedin.com/in/koryakovtsev
+          </Link>
+          <Text style={s.contactSep}>|</Text>
+          <Link src="mailto:hi@vanya2h.me" style={s.contactLink}>
+            hi@vanya2h.me
+          </Link>
+          <Text style={s.contactSep}>|</Text>
+          <Text>Ready for relocation to US</Text>
         </View>
 
         {/* ── Summary ── */}
@@ -215,7 +196,7 @@ export function CvPdfDocument() {
         </Text>
         <Text style={s.paragraph}>
           Currently in fintech at Finom, owning onboarding and AI-driven experiences for a European business banking
-          platform. Built RWA tokenization infrastructure to $200M TVL at Evergon (2024–2026). Founding engineer and
+          platform. Built RWA tokenization infrastructure to $145M TTV at Evergon (2024–2026). Founding engineer and
           Head of Frontend at Rarible (2019–2024): 5 blockchain ecosystems, 100K daily active users, and an SDK adopted
           by 100+ partners.
         </Text>
