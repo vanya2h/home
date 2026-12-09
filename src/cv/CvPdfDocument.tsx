@@ -108,7 +108,7 @@ const s = StyleSheet.create({
   },
   expTitle: {
     fontSize: 10,
-    fontWeight: 700,
+    fontWeight: 800,
     flex: 1,
   },
   period: {
@@ -126,6 +126,7 @@ const s = StyleSheet.create({
     fontSize: 9.5,
     lineHeight: 1.5,
     marginBottom: 3,
+    marginTop: 4,
   },
   bulletRow: {
     flexDirection: "row",
