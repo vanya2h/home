@@ -1,6 +1,7 @@
 import compression from "compression";
 import express from "express";
-import { createServer } from "net";
+import { createServer as createHttpServer } from "http";
+import { createServer as createNetServer } from "net";
 import morgan from "morgan";
 
 // Short-circuit the type-checking of the built output.
@@ -22,10 +23,11 @@ function resolveSiteUrl(port: number): string {
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise((resolve) => {
-    const server = createServer();
+    const server = createNetServer();
     server.once("error", () => resolve(false));
     server.once("listening", () => server.close(() => resolve(true)));
-    server.listen(port, "127.0.0.1");
+    // Bind to 0.0.0.0 (same as app.listen default) so the probe is accurate.
+    server.listen(port);
   });
 }
 
@@ -62,11 +64,15 @@ app.use(
   }),
 );
 
+// Create the HTTP server up front so Vite HMR can share it rather than
+// opening its own WebSocket server on a separate port.
+const httpServer = createHttpServer(app);
+
 if (DEVELOPMENT) {
   console.log("Starting development server");
   const viteDevServer = await import("vite").then((vite) =>
     vite.createServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: { server: httpServer } },
     }),
   );
 
@@ -97,6 +103,6 @@ if (DEVELOPMENT) {
   app.use(await import(BUILD_PATH).then((mod) => mod.createApp(SITE_URL)));
 }
 
-app.listen(availablePort, () => {
+httpServer.listen(availablePort, () => {
   console.log(`Server is running on http://localhost:${availablePort}`);
 });
