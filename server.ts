@@ -1,5 +1,6 @@
 import compression from "compression";
 import express from "express";
+import { createServer } from "net";
 import morgan from "morgan";
 
 // Short-circuit the type-checking of the built output.
@@ -10,8 +11,8 @@ if (Number.isNaN(PORT)) {
   throw new Error(`Invalid PORT "${process.env.PORT}" — must be a number.`);
 }
 
-function resolveSiteUrl(): string {
-  if (DEVELOPMENT) return `http://localhost:${PORT}`;
+function resolveSiteUrl(port: number): string {
+  if (DEVELOPMENT) return `http://localhost:${port}`;
   const url = process.env.VITE_SITE_URL;
   if (!url) {
     throw new Error("VITE_SITE_URL is required in production (e.g. https://vanya2h.me) — refusing to start.");
@@ -19,7 +20,28 @@ function resolveSiteUrl(): string {
   return url.replace(/\/+$/, "");
 }
 
-const SITE_URL = resolveSiteUrl();
+function isPortAvailable(port: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const server = createServer();
+    server.once("error", () => resolve(false));
+    server.once("listening", () => server.close(() => resolve(true)));
+    server.listen(port, "127.0.0.1");
+  });
+}
+
+async function findAvailablePort(start: number): Promise<number> {
+  for (let port = start; port < start + 20; port++) {
+    if (await isPortAvailable(port)) return port;
+  }
+  throw new Error(`No available port found in range ${start}–${start + 19}.`);
+}
+
+const availablePort = await findAvailablePort(PORT);
+if (availablePort !== PORT) {
+  console.warn(`Port ${PORT} is in use — using ${availablePort} instead.`);
+}
+
+const SITE_URL = resolveSiteUrl(availablePort);
 
 const app = express();
 
@@ -75,6 +97,6 @@ if (DEVELOPMENT) {
   app.use(await import(BUILD_PATH).then((mod) => mod.createApp(SITE_URL)));
 }
 
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+app.listen(availablePort, () => {
+  console.log(`Server is running on http://localhost:${availablePort}`);
 });
