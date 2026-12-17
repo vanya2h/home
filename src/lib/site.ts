@@ -3,13 +3,13 @@
  * they feed <title>, meta description, Open Graph/Twitter tags and JSON-LD.
  */
 export const SITE = {
-  name: "Vanya2h",
-  title: "Ivan (Vanya2h) — Senior TypeScript & Web3 Engineer",
+  name: "Ivan Koriakovtcev (Vanya2h)",
+  title: "Ivan Koriakovtcev (Vanya2h) — Senior TypeScript & Web3 Engineer",
   description:
-    "Ivan (Vanya2h), senior engineer with 10+ years building DeFi apps, SDKs and APIs on Ethereum in TypeScript. Founding engineer based in Lisbon. Open to work.",
+    "Ivan Koriakovtcev (Vanya2h), senior engineer with 10+ years building DeFi apps, SDKs and APIs on Ethereum. Founding engineer based in Lisbon. Open to work.",
   /** Text on the homepage's 1200x630 social card (rendered by /og). */
   card: {
-    title: "Ivan (Vanya2h)",
+    title: "Ivan Koriakovtcev (Vanya2h)",
     description: "Senior TypeScript & Web3 Engineer · DeFi, SDKs and APIs on Ethereum · Lisbon",
   },
   locale: "en_US",
@@ -17,11 +17,16 @@ export const SITE = {
 } as const;
 
 export const PERSON = {
-  name: "Ivan",
+  name: "Ivan Koriakovtcev",
   alternateName: "Vanya2h",
   jobTitle: "Senior TypeScript & Web3 Engineer",
   email: "hi@vanya2h.me",
-  sameAs: ["https://github.com/vanya2h", "https://x.com/vanya2h4u", "https://telegram.me/kv9991"],
+  sameAs: [
+    "https://github.com/vanya2h",
+    "https://x.com/vanya2h4u",
+    "https://telegram.me/kv9991",
+    "https://linkedin.com/in/koryakovtsev",
+  ],
 } as const;
 
 /**

@@ -147,7 +147,7 @@ const HiJumbotronFull = memo(function HiJumbotronFull() {
           ·{" "}
           <span className="text-nowrap">
             Or{" "}
-            <AnchorUnderline href={`/cv.pdf?v=${__CV_BUILD_VERSION__}`} download="Ivan_K_CV.pdf">
+            <AnchorUnderline href={`/cv.pdf?v=${__CV_BUILD_VERSION__}`} download="Ivan_Koriakovtcev_CV.pdf">
               <Download className="inline align-middle w-[1em] h-[1em] mr-1 mb-0.5" />
               Download my CV
             </AnchorUnderline>

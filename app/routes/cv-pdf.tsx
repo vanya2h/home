@@ -11,7 +11,7 @@ const LAST_MODIFIED = new Date(BUILD_VERSION === "dev" ? Date.now() : Number.par
 
 const HEADERS = {
   "Content-Type": "application/pdf",
-  "Content-Disposition": 'inline; filename="Ivan_K_CV.pdf"',
+  "Content-Disposition": 'inline; filename="Ivan_Koriakovtcev_CV.pdf"',
   // Cacheable, but every use revalidates — a deploy is picked up immediately,
   // and unchanged copies cost a 304 instead of a full download.
   "Cache-Control": "public, max-age=0, must-revalidate",
