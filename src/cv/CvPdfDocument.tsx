@@ -167,11 +167,11 @@ const s = StyleSheet.create({
 
 export function CvPdfDocument() {
   return (
-    <Document title="Ivan K. — Senior Fullstack Engineer" author="Ivan K.">
+    <Document title="Ivan Koriakovtcev — Senior Fullstack Engineer" author="Ivan Koriakovtcev">
       <Page size="A4" style={s.page}>
         {/* ── Header ── */}
         <View style={{ height: 36 }}>
-          <Text style={s.name}>Ivan K.</Text>
+          <Text style={s.name}>Ivan Koriakovtcev</Text>
         </View>
         <View style={{ marginBottom: 6 }}>
           <Text style={s.titleLine}>Senior Fullstack Engineer · Tech Lead · Product Builder</Text>

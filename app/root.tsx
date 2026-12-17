@@ -1,32 +1,16 @@
-import { QueryClientProvider } from "@tanstack/react-query";
 import { useEffect } from "react";
-import {
-  isRouteErrorResponse,
-  Links,
-  Meta,
-  Outlet,
-  Scripts,
-  ScrollRestoration,
-  useRouteLoaderData,
-} from "react-router";
-import { WagmiProvider } from "wagmi";
-import { cookieToInitialState } from "wagmi";
+import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { Route } from "./+types/root";
 import "./app.css";
 
 import { PageBackground } from "@/components/common/PageBackground";
 import { AnimatedThemeToggler } from "@/components/ui/AnimatedThemeToggler";
 import { buildMeta, siteUrlFromMatches } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { hasStoredTheme, THEME_INIT_SCRIPT } from "@/lib/theme";
-import { queryClient } from "@/query-client";
-import { SupportedChainEnum } from "@/wagmi/chains";
-import { createRpcDictionary, getWagmiConfig } from "@/wagmi/config";
 
-export async function loader({ request, context }: Route.LoaderArgs) {
-  const headers = Object.fromEntries(request.headers);
-
+export async function loader({ context }: Route.LoaderArgs) {
   return {
-    cookies: headers.cookie,
     siteUrl: context.siteUrl,
   };
 }
@@ -34,19 +18,13 @@ export async function loader({ request, context }: Route.LoaderArgs) {
 export function meta({ matches }: Route.MetaArgs) {
   return buildMeta({
     siteUrl: siteUrlFromMatches(matches),
-    title: "Hire Vanya2h",
-    description: "This is my awesome homepage.",
+    title: SITE.title,
+    description: SITE.description,
     path: "/",
   });
 }
 
 const GA_ID = import.meta.env.VITE_GA;
-
-const wagmiConfig = getWagmiConfig({
-  rpcs: createRpcDictionary({
-    [SupportedChainEnum.MAINNET]: import.meta.env.VITE_MAINNET_RPC,
-  }),
-});
 
 /**
  * Follows the OS colour scheme, but only while the visitor hasn't chosen a theme themselves.
@@ -68,9 +46,6 @@ function useSystemThemeSync() {
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const data = useRouteLoaderData<typeof loader>("root");
-  const initialState = cookieToInitialState(wagmiConfig, data?.cookies);
-
   useSystemThemeSync();
 
   return (
@@ -101,11 +76,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <PageBackground />
-        <QueryClientProvider client={queryClient}>
-          <WagmiProvider initialState={initialState} config={wagmiConfig}>
-            {children}
-          </WagmiProvider>
-        </QueryClientProvider>
+        {children}
         <AnimatedThemeToggler />
         <ScrollRestoration />
         <Scripts />

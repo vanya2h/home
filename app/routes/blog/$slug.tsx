@@ -6,6 +6,7 @@ import { ParallaxCoverHeader } from "@/components/common/ParallaxCoverHeader";
 import { AnchorUnderline } from "@/components/typography";
 import { getPost } from "@/lib/blog";
 import { buildMeta, siteUrlFromMatches } from "@/lib/seo";
+import { INDEX_BLOG_POSTS } from "@/lib/site";
 
 export async function loader({ params }: LoaderFunctionArgs) {
   const post = getPost(params.slug!);
@@ -22,16 +23,17 @@ export async function loader({ params }: LoaderFunctionArgs) {
 
 export function meta({ loaderData, matches }: Route.MetaArgs) {
   if (!loaderData) {
-    return [{ title: "Post not found — Vanya2h" }];
+    return [{ title: "Post not found — Vanya2h" }, { name: "robots", content: "noindex" }];
   }
   return buildMeta({
     siteUrl: siteUrlFromMatches(matches),
     title: loaderData.title,
     description: loaderData.excerpt,
     path: `/blog/${loaderData.slug}`,
-    ogImage: true,
     seed: loaderData.slug,
     type: "article",
+    // Posts stay out of search until they're ready; links are still followed.
+    robots: INDEX_BLOG_POSTS ? undefined : "noindex, follow",
   });
 }
 

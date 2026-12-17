@@ -29,7 +29,7 @@ This is a personal homepage built with **React Router v7** (framework mode) + **
 - `src/` — Reusable components, CV data, utilities (aliased as `@/` in imports)
 
 **Routing** (`app/routes.ts`): flat file-based routes served by Express via `@react-router/express`. Routes include the
-homepage (`/`) and several PDF routes (`/cv.pdf`, `/cover-letter-*.pdf`).
+homepage (`/`), the blog (`/blog/:slug`) and the CV PDF route (`/cv.pdf`).
 
 **PDF generation**: Routes like `app/routes/cv-pdf.tsx` use `@react-pdf/renderer` to render PDF documents server-side in
 loaders, returning a `Response` with `Content-Type: application/pdf`. PDF content components live in `src/cv/`. CV data
