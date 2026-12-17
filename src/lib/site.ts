@@ -6,11 +6,11 @@ export const SITE = {
   name: "Ivan Koriakovtcev (Vanya2h)",
   title: "Ivan Koriakovtcev (Vanya2h) — Senior TypeScript & Web3 Engineer",
   description:
-    "Ivan Koriakovtcev (Vanya2h), senior engineer with 10+ years building DeFi apps, SDKs and APIs on Ethereum. Founding engineer based in Lisbon. Open to work.",
+    "Ivan Koriakovtcev (Vanya2h), senior engineer with 10+ years building DeFi and FinTech products. Founding engineer based in Lisbon. Open to work.",
   /** Text on the homepage's 1200x630 social card (rendered by /og). */
   card: {
     title: "Ivan Koriakovtcev (Vanya2h)",
-    description: "Senior TypeScript & Web3 Engineer · DeFi, SDKs and APIs on Ethereum · Lisbon",
+    description: "Senior TypeScript & Web3 Engineer · DeFi, FinTech · Lisbon",
   },
   locale: "en_US",
   twitterHandle: "@vanya2h4u",
