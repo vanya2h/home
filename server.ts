@@ -1,8 +1,8 @@
 import compression from "compression";
 import express from "express";
 import { createServer as createHttpServer } from "http";
-import { createServer as createNetServer } from "net";
 import morgan from "morgan";
+import { createServer as createNetServer } from "net";
 
 // Short-circuit the type-checking of the built output.
 const BUILD_PATH = "./build/server/index.js";
@@ -50,17 +50,25 @@ const app = express();
 app.use(compression());
 app.disable("x-powered-by");
 
-app.use(
-  express.static("build/client", {
-    maxAge: DEVELOPMENT ? 0 : "1h",
-  }),
-);
-
+// Hashed build output: the filename changes with the content, so cache forever.
+// Must come before the general static handler, which would otherwise serve
+// these files first with the short TTL.
 app.use(
   "/assets",
   express.static("build/client/assets", {
     immutable: true,
     maxAge: "1y",
+  }),
+);
+
+// Everything else in public/ keeps a stable URL: cache briefly, then
+// revalidate with the ETag/Last-Modified express.static sends.
+app.use(
+  express.static("build/client", {
+    maxAge: DEVELOPMENT ? 0 : "1h",
+    setHeaders: (res) => {
+      if (!DEVELOPMENT) res.setHeader("Cache-Control", "public, max-age=3600, must-revalidate");
+    },
   }),
 );
 

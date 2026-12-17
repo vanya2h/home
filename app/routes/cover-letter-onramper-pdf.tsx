@@ -12,6 +12,8 @@ export async function loader() {
       "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
       "CDN-Cache-Control": "no-store",
       Pragma: "no-cache",
+      // Personal, per-application documents — never index them.
+      "X-Robots-Tag": "noindex, nofollow",
     },
   });
 }

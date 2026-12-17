@@ -14,6 +14,7 @@ declare module "react-router" {
 
 export function createApp(siteUrl: string) {
   const app = express();
+  app.disable("x-powered-by");
 
   app.get("/favicon.ico", (_req, res) => {
     res.redirect(301, "/favicon.png");
