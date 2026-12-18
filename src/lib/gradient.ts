@@ -48,8 +48,8 @@ function mulberry32(seed: number): () => number {
  * The theme toggler walks these in order — see MeshBackground.
  */
 export const BACKGROUND_SLUGS = {
-  dark: ["8", "11", "7", "3", "10", "6", "12", "20", "23"],
-  light: ["1", "8", "17", "23", "26", "27", "28", "34"],
+  dark: ["12", "11", "7", "3", "10", "6", "8", "20", "23"],
+  light: ["26", "61", "17", "23", "26", "27", "28", "34"],
 } as const satisfies Record<"dark" | "light", readonly string[]>;
 
 const round = (n: number) => Math.round(n);
