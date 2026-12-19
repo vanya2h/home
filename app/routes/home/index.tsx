@@ -1,4 +1,4 @@
-import { GitHubLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";
+import { GitHubLogoIcon, LinkedInLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";
 import { idle } from "blobatar/expression";
 import { Download, FileText, Send } from "lucide-react";
 import React, { memo, useEffect, useRef } from "react";
@@ -134,6 +134,14 @@ const HiJumbotronFull = memo(function HiJumbotronFull() {
             <AnchorUnderline href="https://t.me/vanya2htrades" target="_blank">
               <Send className="inline align-middle w-[1em] h-[1em] mr-1 mb-0.5" />
               Telegram
+            </AnchorUnderline>
+          </span>{" "}
+          ·{" "}
+          <span className="text-nowrap">
+            Connect on{" "}
+            <AnchorUnderline href="https://linkedin.com/in/koryakovtsev" target="_blank">
+              <LinkedInLogoIcon className="inline align-middle w-[1em] h-[1em] mr-1 mb-0.5" />
+              LinkedIn
             </AnchorUnderline>
           </span>{" "}
           ·{" "}
