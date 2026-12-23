@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { useIsDark } from "@/hooks/useIsDark";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useShaderRecovery } from "@/hooks/useShaderRecovery";
 import { BACKGROUND_SLUGS, gradientForSlug } from "@/lib/gradient";
 import { cn } from "@/lib/utils";
 
@@ -84,11 +85,32 @@ function useCyclingPreset(isDark: boolean) {
   return gradientForSlug(slug);
 }
 
+/** Static stand-in for the shader's sphere, for when WebGL is missing or its context was lost. */
+function FallbackOrb({ colors, scale }: { colors: string[]; scale: number }) {
+  // The shader shades a sphere, so its colours change slowly near the light and quickly at the rim.
+  const stops = [...colors].reverse().map((color, i) => `${color} ${Math.sqrt(i / (colors.length - 1)) * 72}%`);
+
+  return (
+    <div
+      className="absolute top-1/2 left-1/2 aspect-square -translate-1/2 rounded-full"
+      style={{
+        // The shader fits its sphere to the shorter side of the viewport, then scales it.
+        width: `calc(100vmin * ${scale})`,
+        opacity: "var(--mesh-opacity)",
+        // Lit from the lower right like the shader, whose last colour is the brightest.
+        backgroundImage: `radial-gradient(circle at 72% 78%, ${stops.join(", ")}, transparent 88%)`,
+      }}
+    />
+  );
+}
+
 export function MeshBackground({ className }: { className?: string }) {
   const { ref, isFadedOut } = useScrollFadeOut();
   const isDark = useIsDark();
   const preset = useCyclingPreset(isDark);
   const isBelowMd = useMediaQuery(BELOW_MD);
+  const { attempt, showShader, showFallback } = useShaderRecovery(ref);
+  const scale = isBelowMd ? 1.667 : 1.3333;
 
   return (
     <div
@@ -114,22 +136,26 @@ export function MeshBackground({ className }: { className?: string }) {
         scale={0.68}
         rotation={152}
       /> */}
-      <GrainGradient
-        style={{ width: "100%", height: "100%", opacity: "var(--mesh-opacity)" }}
-        shape="sphere"
-        colors={preset.colors}
-        rotation={140}
-        colorBack="#00000000"
-        softness={1}
-        intensity={isDark ? 0.5 : 0.3}
-        noise={isDark ? 0.2 : 0}
-        scale={isBelowMd ? 1.667 : 1.3333}
-        fit="contain"
-        // A non-zero speed keeps the shader's requestAnimationFrame loop alive for as long as it is
-        // mounted, whatever its opacity. Zeroing it while scrolled past the fade cancels the loop,
-        // so the rest of the page scrolls without a full-viewport WebGL redraw every frame.
-        speed={isFadedOut ? 0 : 0.5}
-      />
+      {showFallback && <FallbackOrb colors={preset.colors} scale={scale} />}
+      {showShader && (
+        <GrainGradient
+          key={attempt}
+          style={{ width: "100%", height: "100%", opacity: "var(--mesh-opacity)" }}
+          shape="sphere"
+          colors={preset.colors}
+          rotation={140}
+          colorBack="#00000000"
+          softness={1}
+          intensity={isDark ? 0.5 : 0.3}
+          noise={isDark ? 0.2 : 0}
+          scale={scale}
+          fit="contain"
+          // A non-zero speed keeps the shader's requestAnimationFrame loop alive for as long as it is
+          // mounted, whatever its opacity. Zeroing it while scrolled past the fade cancels the loop,
+          // so the rest of the page scrolls without a full-viewport WebGL redraw every frame.
+          speed={isFadedOut ? 0 : 0.5}
+        />
+      )}
     </div>
   );
 }
