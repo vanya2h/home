@@ -59,7 +59,9 @@ function Section({ className, children, ...restProps }: React.ComponentProps<"se
   return (
     <section className={cn("flex min-h-screen p-2 md:p-4", className)} {...restProps}>
       <div className="flex w-full relative">
-        <DashedBorder />
+        <div className="absolute inset-0 rounded-4xl overflow-hidden pointer-events-none">
+          <DashedBorder />
+        </div>
         <Containers>
           <Row className="relative">{children}</Row>
         </Containers>
