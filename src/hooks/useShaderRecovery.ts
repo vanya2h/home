@@ -63,7 +63,10 @@ export function useShaderRecovery(containerRef: RefObject<HTMLElement | null>) {
       // The tab may have been hidden during the delay; `onVisible` picks this up.
       if (current === "waiting" && document.hidden) return;
       if (!canCreateContext()) {
-        enter("failed");
+        // On first load this means no WebGL at all. Right after a loss the browser may only be
+        // refusing contexts for a moment, so that uses up a retry instead.
+        if (current === "pending") enter("failed");
+        else recover();
         return;
       }
       enter("starting");
