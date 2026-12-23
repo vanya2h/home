@@ -1,6 +1,8 @@
 import { GrainGradient } from "@paper-design/shaders-react";
 import { useEffect, useRef, useState } from "react";
 
+import orbDark from "@/assets/orb-dark.avif";
+import orbLight from "@/assets/orb-light.avif";
 import { useIsDark } from "@/hooks/useIsDark";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useShaderRecovery } from "@/hooks/useShaderRecovery";
@@ -85,20 +87,23 @@ function useCyclingPreset(isDark: boolean) {
   return gradientForSlug(slug);
 }
 
-/** Static stand-in for the shader's sphere, for when WebGL is missing or its context was lost. */
-function FallbackOrb({ colors, scale }: { colors: string[]; scale: number }) {
-  // The shader shades a sphere, so its colours change slowly near the light and quickly at the rim.
-  const stops = [...colors].reverse().map((color, i) => `${color} ${Math.sqrt(i / (colors.length - 1)) * 72}%`);
-
+/**
+ * Still of the shader's sphere, for when WebGL is missing or its context was lost.
+ *
+ * The images are frames of the shader itself, exported with transparency and without
+ * `--mesh-opacity`. They show the palette each theme starts on (slug "12" for dark, "61" for light),
+ * so they won't match one reached by cycling. Re-export them if the shader's props change.
+ */
+function FallbackOrb({ isDark, scale }: { isDark: boolean; scale: number }) {
   return (
-    <div
-      className="absolute top-1/2 left-1/2 aspect-square -translate-1/2 rounded-full"
+    <img
+      src={isDark ? orbDark : orbLight}
+      alt=""
+      className="absolute top-1/2 left-1/2 aspect-square max-w-none -translate-1/2"
       style={{
         // The shader fits its sphere to the shorter side of the viewport, then scales it.
         width: `calc(100vmin * ${scale})`,
         opacity: "var(--mesh-opacity)",
-        // Lit from the lower right like the shader, whose last colour is the brightest.
-        backgroundImage: `radial-gradient(circle at 72% 78%, ${stops.join(", ")}, transparent 88%)`,
       }}
     />
   );
@@ -136,7 +141,7 @@ export function MeshBackground({ className }: { className?: string }) {
         scale={0.68}
         rotation={152}
       /> */}
-      {showFallback && <FallbackOrb colors={preset.colors} scale={scale} />}
+      {showFallback && <FallbackOrb isDark={isDark} scale={scale} />}
       {showShader && (
         <GrainGradient
           key={attempt}
