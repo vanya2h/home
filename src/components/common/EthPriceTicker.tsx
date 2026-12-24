@@ -38,7 +38,7 @@ function LiveEthPrice({ className }: EthPriceTickerProps) {
       <span aria-hidden className="mb-1 block text-sm font-medium tracking-wider uppercase text-foreground/60">
         ETH price
       </span>
-      <SpeedNumber aria-hidden className="block text-2xl font-bold" value={price} format={plainUsd.format} />
+      <SpeedNumber aria-hidden className="block text-2xl font-primary" value={price} format={plainUsd.format} />
     </div>
   );
 }
