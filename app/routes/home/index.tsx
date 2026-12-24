@@ -37,8 +37,8 @@ export function meta({ matches }: Route.MetaArgs) {
 export default function Home() {
   return (
     <div className="flex flex-col">
-      {/* The offsets sit the price just right of the fixed theme toggler, centered on it. */}
-      <Section overlay={<EthPriceTicker className="absolute bottom-7.5 left-19" />}>
+      {/* The offsets mirror the fixed theme toggler in the opposite corner, and center the price on it. */}
+      <Section overlay={<EthPriceTicker className="absolute bottom-7.5 right-6" />}>
         <HiJumbotronFull />
       </Section>
       <Section>

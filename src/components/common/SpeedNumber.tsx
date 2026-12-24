@@ -19,13 +19,16 @@ type Spring = { position: number; velocity: number; target: number };
 /** One character cell, identified by its place counted from the right, so places survive a change in length. */
 type Cell = {
   digit: Spring;
-  x: Spring;
   opacity: Spring;
 };
 
 const restAt = (target: number): Spring => ({ position: target, velocity: 0, target });
 
 const isDigit = (char: string) => char >= "0" && char <= "9";
+
+const cellWidth = (char: string) => (isDigit(char) ? DIGIT_WIDTH : SEPARATOR_WIDTH);
+
+const textWidth = (text: string) => [...text].reduce((width, char) => width + cellWidth(char), 0);
 
 const mod10 = (n: number) => ((n % 10) + 10) % 10;
 
@@ -50,32 +53,19 @@ function retarget(cells: Cell[], text: string, direction: 1 | -1) {
   const chars = [...text].reverse();
 
   for (let place = cells.length; place < chars.length; place++) {
-    cells.push({ digit: restAt(0), x: restAt(0), opacity: restAt(0) });
+    cells.push({ digit: restAt(0), opacity: restAt(0) });
   }
 
-  let x = 0;
-  for (let place = cells.length - 1; place >= 0; place--) {
-    const cell = cells[place];
+  cells.forEach((cell, place) => {
     const char = chars[place];
 
     // Places the number no longer reaches fade out where they were.
     cell.opacity.target = char === undefined ? 0 : 1;
-    if (char === undefined) continue;
+    if (char === undefined || !isDigit(char)) return;
 
-    cell.x.target = x;
-    x += isDigit(char) ? DIGIT_WIDTH : SEPARATOR_WIDTH;
-
-    if (isDigit(char)) {
-      const distance = mod10(direction * (Number(char) - cell.digit.target));
-      if (distance > 0) cell.digit.target += direction * (distance + 10);
-    }
-  }
-}
-
-function settle(cells: Cell[]) {
-  for (const cell of cells) {
-    for (const spring of [cell.digit, cell.x, cell.opacity]) Object.assign(spring, restAt(spring.target));
-  }
+    const distance = mod10(direction * (Number(char) - cell.digit.target));
+    if (distance > 0) cell.digit.target += direction * (distance + 10);
+  });
 }
 
 /** Motion blur as evenly spaced copies along the path. Unlike a blur filter, it only smears sideways. */
@@ -104,7 +94,6 @@ function paint(cells: Cell[], elements: (HTMLElement | null)[]) {
     const element = elements[place];
     if (!element) return;
 
-    element.style.transform = `translateX(${cell.x.position.toFixed(3)}em)`;
     element.style.opacity = cell.opacity.position.toFixed(3);
 
     const [leaving, arriving] = element.children as HTMLCollectionOf<HTMLElement>;
@@ -129,15 +118,20 @@ export type SpeedNumberProps = Omit<React.ComponentProps<"span">, "children"> & 
   value: number;
   /** Must return a one-character prefix followed by digits and separators, like `$1,234.56`. */
   format: (value: number) => string;
+  /** Sits before the prefix and moves with it when the digit count changes. */
+  label?: React.ReactNode;
 };
 
 /**
  * A number whose digits race sideways to each new value, smeared by their own speed.
  *
+ * Anchored to its right edge: the last digit never moves, and the number grows to the left. It takes
+ * no width of its own, so place it where there is room on the left.
+ *
  * The digits are painted outside React and out of layout, so nothing around them moves. They mean
  * nothing to a screen reader: hide this from it, and give it the value as text.
  */
-export function SpeedNumber({ value, format, className, ...restProps }: SpeedNumberProps) {
+export function SpeedNumber({ value, format, label, className, ...restProps }: SpeedNumberProps) {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const formatted = format(value);
   const prefix = formatted.slice(0, 1);
@@ -149,6 +143,8 @@ export function SpeedNumber({ value, format, className, ...restProps }: SpeedNum
 
   const elements = useRef<(HTMLElement | null)[]>([]);
   const cells = useRef<Cell[]>([]);
+  const leadElement = useRef<HTMLSpanElement>(null);
+  const width = useRef(restAt(0));
   const shownValue = useRef(value);
   const frame = useRef(0);
 
@@ -156,12 +152,22 @@ export function SpeedNumber({ value, format, className, ...restProps }: SpeedNum
     const isFirst = cells.current.length === 0;
 
     retarget(cells.current, text, value < shownValue.current ? -1 : 1);
+    width.current.target = textWidth(text);
     shownValue.current = value;
     cancelAnimationFrame(frame.current);
 
-    if (isFirst || reducedMotion) {
-      settle(cells.current);
+    const paintAll = () => {
       paint(cells.current, elements.current);
+      if (leadElement.current) {
+        leadElement.current.style.transform = `translateX(${(-width.current.position).toFixed(3)}em)`;
+      }
+    };
+
+    if (isFirst || reducedMotion) {
+      for (const spring of [width.current, ...cells.current.flatMap((cell) => [cell.digit, cell.opacity])]) {
+        Object.assign(spring, restAt(spring.target));
+      }
+      paintAll();
       return;
     }
 
@@ -170,18 +176,14 @@ export function SpeedNumber({ value, format, className, ...restProps }: SpeedNum
       const dt = Math.max(now - last, 0) / 1000;
       last = now;
 
-      let moving = false;
+      let moving = !advance(width.current, 9, dt);
       cells.current.forEach((cell, place) => {
         // Higher places are stiffer, so the number settles from left to right.
-        const settled = [
-          advance(cell.digit, 5.5 + place * 0.4, dt),
-          advance(cell.x, 9, dt),
-          advance(cell.opacity, 9, dt),
-        ];
+        const settled = [advance(cell.digit, 5.5 + place * 0.4, dt), advance(cell.opacity, 9, dt)];
         if (settled.includes(false)) moving = true;
       });
 
-      paint(cells.current, elements.current);
+      paintAll();
       if (moving) frame.current = requestAnimationFrame(tick);
     };
     frame.current = requestAnimationFrame(tick);
@@ -190,31 +192,35 @@ export function SpeedNumber({ value, format, className, ...restProps }: SpeedNum
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   return (
-    <span className={cn("inline-flex whitespace-nowrap tabular-nums", className)} {...restProps}>
-      {prefix}
-      <span className="relative">
-        {/* Gives the cells, which are out of flow, a line and a baseline to sit on. */}
-        {"\u200b"}
-        {[...template].reverse().map((char, place) => (
-          <span
-            key={place}
-            ref={(element) => {
-              elements.current[place] = element;
-            }}
-            className="absolute left-0 top-0 text-center"
-            style={{ width: `${isDigit(char) ? DIGIT_WIDTH : SEPARATOR_WIDTH}em` }}
-          >
-            {isDigit(char) ? (
-              <>
-                <span className="absolute inset-0" />
-                <span className="absolute inset-0" />
-              </>
-            ) : (
-              char
-            )}
-          </span>
-        ))}
+    <span className={cn("relative inline-block whitespace-nowrap tabular-nums", className)} {...restProps}>
+      {/* Gives the rest, which is out of flow, a line to sit on. */}
+      {"\u200b"}
+      <span ref={leadElement} className="absolute right-0 top-0">
+        {label}
+        {prefix}
       </span>
+      {[...template].reverse().map((char, place) => (
+        <span
+          key={place}
+          ref={(element) => {
+            elements.current[place] = element;
+          }}
+          className="absolute top-0 text-center"
+          style={{
+            right: `${textWidth(template.slice(template.length - place)).toFixed(2)}em`,
+            width: `${cellWidth(char)}em`,
+          }}
+        >
+          {isDigit(char) ? (
+            <>
+              <span className="absolute inset-0" />
+              <span className="absolute inset-0" />
+            </>
+          ) : (
+            char
+          )}
+        </span>
+      ))}
     </span>
   );
 }
