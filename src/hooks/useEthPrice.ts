@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const TICKER_URL = "https://api.exchange.coinbase.com/products/ETH-USD/ticker";
-const POLL_MS = 5_000;
+const POLL_MS = 1_000;
 const MAX_BACKOFF_MS = 60_000;
 
 async function fetchEthPrice(signal: AbortSignal): Promise<number> {
