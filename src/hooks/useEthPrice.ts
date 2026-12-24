@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-const TICKER_URL = "https://api.exchange.coinbase.com/products/ETH-USD/ticker";
-const POLL_MS = 1_000;
+const TICKER_URL = "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT";
+const POLL_MS = 60_000;
 const MAX_BACKOFF_MS = 60_000;
 
 async function fetchEthPrice(signal: AbortSignal): Promise<number> {
@@ -16,9 +16,9 @@ async function fetchEthPrice(signal: AbortSignal): Promise<number> {
 }
 
 /**
- * Polls the ETH price in USD for as long as the calling component is mounted, pausing while the tab
- * is hidden. Null until the first successful response. A failed update keeps the last price and
- * slows the polling down until a request succeeds again.
+ * Polls the ETH price in USDT from Binance (≈ USD) for as long as the calling component is mounted,
+ * pausing while the tab is hidden. Null until the first successful response. A failed update keeps
+ * the last price and slows the polling down until a request succeeds again.
  */
 export function useEthPrice(): number | null {
   const [price, setPrice] = useState<number | null>(null);
