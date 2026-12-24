@@ -1,13 +1,9 @@
-import { GrainGradient } from "@paper-design/shaders-react";
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router";
 
+import { ShaderLines } from "@/components/common/ShaderLines";
 import { useIsDark } from "@/hooks/useIsDark";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { BACKGROUND_SLUGS, gradientForSlug } from "@/lib/gradient";
 import { cn } from "@/lib/utils";
-
-/** Mirrors Tailwind's `md` breakpoint (48rem), so the shader flips where the layout does. */
-const BELOW_MD = "(max-width: 47.999rem)";
 
 /**
  * Fades the shader out over the first quarter viewport of scroll, and reports when it has gone
@@ -65,30 +61,10 @@ function useScrollFadeOut() {
   return { ref, isFadedOut };
 }
 
-function useCyclingPreset(isDark: boolean) {
-  const [cursor, setCursor] = useState({ dark: 0, light: 0 });
-  const settled = useRef(false);
-
-  useEffect(() => {
-    if (!settled.current) {
-      settled.current = true;
-      return;
-    }
-    const theme = isDark ? "dark" : "light";
-    setCursor((prev) => ({ ...prev, [theme]: prev[theme] + 1 }));
-  }, [isDark]);
-
-  const slugs = isDark ? BACKGROUND_SLUGS.dark : BACKGROUND_SLUGS.light;
-  const slug = slugs[cursor[isDark ? "dark" : "light"] % slugs.length] as string;
-
-  return gradientForSlug(slug);
-}
-
 export function MeshBackground({ className }: { className?: string }) {
   const { ref, isFadedOut } = useScrollFadeOut();
   const isDark = useIsDark();
-  const preset = useCyclingPreset(isDark);
-  const isBelowMd = useMediaQuery(BELOW_MD);
+  const isHome = useLocation().pathname === "/";
 
   return (
     <div
@@ -103,33 +79,10 @@ export function MeshBackground({ className }: { className?: string }) {
       }}
       aria-hidden
     >
-      {/* <MeshGradient
-        className="h-full w-full animate-[fadeIn_1s_ease-in-out_forwards]"
-        colors={["#271B42", "#612089", "#8243AC"]}
-        distortion={1}
-        swirl={0.8}
-        grainMixer={1}
-        grainOverlay={0.16}
-        speed={0.3}
-        scale={0.68}
-        rotation={152}
-      /> */}
-      <GrainGradient
-        style={{ width: "100%", height: "100%", opacity: "var(--mesh-opacity)" }}
-        shape="sphere"
-        colors={preset.colors}
-        rotation={140}
-        colorBack="#00000000"
-        softness={1}
-        intensity={isDark ? 0.5 : 0.3}
-        noise={isDark ? 0.2 : 0}
-        scale={isBelowMd ? 1.667 : 1.3333}
-        fit="contain"
-        // A non-zero speed keeps the shader's requestAnimationFrame loop alive for as long as it is
-        // mounted, whatever its opacity. Zeroing it while scrolled past the fade cancels the loop,
-        // so the rest of the page scrolls without a full-viewport WebGL redraw every frame.
-        speed={isFadedOut ? 0 : 0.5}
-      />
+      <div className="h-full w-full" style={{ opacity: "var(--mesh-opacity)" }}>
+        {/* Paused once faded out, so the rest of the page scrolls without a WebGL redraw every frame. */}
+        <ShaderLines isDark={isDark} textLayout={isHome ? "hero" : "article"} isPaused={isFadedOut} />
+      </div>
     </div>
   );
 }
