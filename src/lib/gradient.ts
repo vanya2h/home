@@ -1,7 +1,4 @@
-import type { GrainGradientProps } from "@paper-design/shaders-react";
-
 export type GradientCover = {
-  shape: GrainGradientProps["shape"];
   colors: string[];
   rotation: number;
   colorBack: string;
@@ -43,15 +40,6 @@ function mulberry32(seed: number): () => number {
   };
 }
 
-/**
- * Hand-picked slugs whose generated palettes read well as a page background, per theme.
- * The theme toggler walks these in order — see MeshBackground.
- */
-export const BACKGROUND_SLUGS = {
-  dark: ["12", "12", "7", "3", "10", "6", "8", "20", "23"],
-  light: ["61", "61", "17", "23", "26", "27", "28", "34"],
-} as const satisfies Record<"dark" | "light", readonly string[]>;
-
 const round = (n: number) => Math.round(n);
 const hsl = (h: number, s: number, l: number) => `hsl(${round(((h % 360) + 360) % 360)}, ${round(s)}%, ${round(l)}%)`;
 
@@ -72,7 +60,6 @@ export function gradientForSlug(slug: string): GradientCover {
   const colorBack = "#00000080";
 
   return {
-    shape: "corners",
     rotation: randInt(0, 360),
     colorBack,
     colors,
