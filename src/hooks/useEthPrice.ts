@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const TICKER_URL = "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT";
-const POLL_MS = 60_000;
+const POLL_MS = 2_000;
 const MAX_BACKOFF_MS = 60_000;
 
 async function fetchEthPrice(signal: AbortSignal): Promise<number> {

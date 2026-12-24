@@ -31,17 +31,14 @@ function LiveEthPrice({ className }: EthPriceTickerProps) {
 
   return (
     <div
-      className={cn(
-        "pointer-events-none text-right select-none animate-micro-scale-fade motion-reduce:animate-none",
-        className,
-      )}
+      className={cn("pointer-events-none text-right animate-micro-scale-fade motion-reduce:animate-none", className)}
     >
       {/* Deliberately not a live region: the price changes once a minute. */}
       <span className="sr-only">Ethereum price: {usd.format(price)}</span>
       <span aria-hidden className="mb-1 block text-sm font-medium tracking-wider uppercase text-foreground/60">
         ETH price
       </span>
-      <SpeedNumber aria-hidden className="block text-3xl font-bold" value={price} format={plainUsd.format} />
+      <SpeedNumber aria-hidden className="block text-2xl font-bold" value={price} format={plainUsd.format} />
     </div>
   );
 }
