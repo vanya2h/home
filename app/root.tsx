@@ -4,10 +4,10 @@ import type { Route } from "./+types/root";
 import "./app.css";
 
 import { PageBackground } from "@/components/common/PageBackground";
-import { AnimatedThemeToggler } from "@/components/ui/AnimatedThemeToggler";
+import { ThemeSwitch } from "@/components/ui/ThemeSwitch";
 import { buildMeta, siteUrlFromMatches } from "@/lib/seo";
 import { SITE } from "@/lib/site";
-import { hasStoredTheme, THEME_INIT_SCRIPT } from "@/lib/theme";
+import { followSystemTheme, THEME_INIT_SCRIPT } from "@/lib/theme";
 
 export async function loader({ context }: Route.LoaderArgs) {
   return {
@@ -26,27 +26,8 @@ export function meta({ matches }: Route.MetaArgs) {
 
 const GA_ID = import.meta.env.VITE_GA;
 
-/**
- * Follows the OS colour scheme, but only while the visitor hasn't chosen a theme themselves.
- * Once they've toggled, `localStorage.theme` is set and their choice wins.
- */
-function useSystemThemeSync() {
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const apply = (event: MediaQueryListEvent) => {
-      if (hasStoredTheme()) return;
-      document.documentElement.classList.toggle("dark", event.matches);
-    };
-
-    query.addEventListener("change", apply);
-
-    return () => query.removeEventListener("change", apply);
-  }, []);
-}
-
 export function Layout({ children }: { children: React.ReactNode }) {
-  useSystemThemeSync();
+  useEffect(followSystemTheme, []);
 
   return (
     // The theme script below mutates this element before React hydrates.
@@ -77,7 +58,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <PageBackground />
         {children}
-        <AnimatedThemeToggler />
+        <ThemeSwitch />
         <ScrollRestoration />
         <Scripts />
       </body>
