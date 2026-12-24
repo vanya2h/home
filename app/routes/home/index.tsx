@@ -7,9 +7,9 @@ import { Blog } from "@/components/common/Blog";
 import { Containers, Row } from "@/components/common/Container";
 import { DashedBorder } from "@/components/common/DashedBorder";
 import { EthPriceTicker } from "@/components/common/EthPriceTicker";
+import { HeroAvatar } from "@/components/common/HeroAvatar";
 import { MyProfile } from "@/components/common/MyProfile";
 import { OpenSource } from "@/components/common/OpenSource";
-import { SpikeAvatar } from "@/components/common/SpikeAvatar";
 import { AnchorUnderline, H1, Paragraph } from "@/components/typography";
 import { GlitchCharReveal } from "@/components/typography/FlickerText";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -82,7 +82,7 @@ const HiJumbotronFull = memo(function HiJumbotronFull() {
     <div className="flex flex-col text-center items-center justify-center">
       <div className="relative mb-8 p-4 rounded-4xl overflow-hidden">
         {/* Above the border, which would otherwise swallow the hover. */}
-        <SpikeAvatar className="z-10 w-32 h-32 animate-micro-scale-fade" />
+        <HeroAvatar />
         <DashedBorder className="animate-micro-scale-fade" />
       </div>
       <H1 className="text-3xl mb-4 text-foreground/90 tracking-wide font-primary">
