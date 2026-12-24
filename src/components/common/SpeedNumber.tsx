@@ -1,0 +1,220 @@
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { cn } from "@/lib/utils";
+
+/** Fixed cell widths in em, so digits never nudge their neighbours. */
+const DIGIT_WIDTH = 0.64;
+const SEPARATOR_WIDTH = 0.3;
+/** How far a digit slides, in em, while the next one takes its place. */
+const DIGIT_TRAVEL = 0.6;
+
+/** How long the imaginary shutter stays open: a digit is smeared over the distance it covers in this time. */
+const SHUTTER_S = 1 / 30;
+const MAX_SMEAR = 0.8;
+const SMEAR_SAMPLES = 8;
+
+type Spring = { position: number; velocity: number; target: number };
+
+/** One character cell, identified by its place counted from the right, so places survive a change in length. */
+type Cell = {
+  digit: Spring;
+  x: Spring;
+  opacity: Spring;
+};
+
+const restAt = (target: number): Spring => ({ position: target, velocity: 0, target });
+
+const isDigit = (char: string) => char >= "0" && char <= "9";
+
+const mod10 = (n: number) => ((n % 10) + 10) % 10;
+
+/** Exact step of a critically damped spring: no overshoot, and stable whatever the frame time is. */
+function advance(spring: Spring, stiffness: number, dt: number) {
+  const offset = spring.position - spring.target;
+  const c = spring.velocity + stiffness * offset;
+  const decay = Math.exp(-stiffness * dt);
+
+  spring.position = spring.target + (offset + c * dt) * decay;
+  spring.velocity = (spring.velocity - stiffness * c * dt) * decay;
+
+  if (Math.abs(spring.position - spring.target) < 0.002 && Math.abs(spring.velocity) < 0.02) {
+    Object.assign(spring, restAt(spring.target));
+    return true;
+  }
+  return false;
+}
+
+/** Points the cells at `text`. Changed digits always run at least one full lap, in the price's direction. */
+function retarget(cells: Cell[], text: string, direction: 1 | -1) {
+  const chars = [...text].reverse();
+
+  for (let place = cells.length; place < chars.length; place++) {
+    cells.push({ digit: restAt(0), x: restAt(0), opacity: restAt(0) });
+  }
+
+  let x = 0;
+  for (let place = cells.length - 1; place >= 0; place--) {
+    const cell = cells[place];
+    const char = chars[place];
+
+    // Places the number no longer reaches fade out where they were.
+    cell.opacity.target = char === undefined ? 0 : 1;
+    if (char === undefined) continue;
+
+    cell.x.target = x;
+    x += isDigit(char) ? DIGIT_WIDTH : SEPARATOR_WIDTH;
+
+    if (isDigit(char)) {
+      const distance = mod10(direction * (Number(char) - cell.digit.target));
+      if (distance > 0) cell.digit.target += direction * (distance + 10);
+    }
+  }
+}
+
+function settle(cells: Cell[]) {
+  for (const cell of cells) {
+    for (const spring of [cell.digit, cell.x, cell.opacity]) Object.assign(spring, restAt(spring.target));
+  }
+}
+
+/** Motion blur as evenly spaced copies along the path. Unlike a blur filter, it only smears sideways. */
+function paintSmear(element: HTMLElement, velocity: number) {
+  const smear = Math.min(Math.abs(velocity) * DIGIT_TRAVEL * SHUTTER_S, MAX_SMEAR);
+  if (smear < 0.01) {
+    element.style.color = "";
+    element.style.textShadow = "";
+    return;
+  }
+
+  // Fades between one solid glyph and equally faint copies, so the smear has no visible start or end.
+  const spread = Math.min(smear / 0.25, 1);
+  const ink = (percent: number) => `color-mix(in srgb, var(--foreground) ${percent.toFixed(1)}%, transparent)`;
+  const copyInk = ink(30 * spread);
+
+  element.style.color = ink(100 - 70 * spread);
+  element.style.textShadow = Array.from({ length: SMEAR_SAMPLES }, (_, i) => {
+    const offset = smear * ((i + 0.5) / SMEAR_SAMPLES - 0.5);
+    return `${offset.toFixed(3)}em 0 0.03em ${copyInk}`;
+  }).join(",");
+}
+
+function paint(cells: Cell[], elements: (HTMLElement | null)[]) {
+  cells.forEach((cell, place) => {
+    const element = elements[place];
+    if (!element) return;
+
+    element.style.transform = `translateX(${cell.x.position.toFixed(3)}em)`;
+    element.style.opacity = cell.opacity.position.toFixed(3);
+
+    const [leaving, arriving] = element.children as HTMLCollectionOf<HTMLElement>;
+    if (!leaving || !arriving) return;
+
+    const current = Math.floor(cell.digit.position);
+    const progress = cell.digit.position - current;
+
+    leaving.textContent = String(mod10(current));
+    leaving.style.transform = `translateX(${(-progress * DIGIT_TRAVEL).toFixed(3)}em)`;
+    leaving.style.opacity = (1 - progress).toFixed(3);
+
+    arriving.textContent = progress > 0 ? String(mod10(current + 1)) : "";
+    arriving.style.transform = `translateX(${((1 - progress) * DIGIT_TRAVEL).toFixed(3)}em)`;
+    arriving.style.opacity = progress.toFixed(3);
+
+    paintSmear(element, cell.digit.velocity);
+  });
+}
+
+export type SpeedNumberProps = Omit<React.ComponentProps<"span">, "children"> & {
+  value: number;
+  /** Must return a one-character prefix followed by digits and separators, like `$1,234.56`. */
+  format: (value: number) => string;
+};
+
+/**
+ * A number whose digits race sideways to each new value, smeared by their own speed.
+ *
+ * The digits are painted outside React and out of layout, so nothing around them moves. They mean
+ * nothing to a screen reader: hide this from it, and give it the value as text.
+ */
+export function SpeedNumber({ value, format, className, ...restProps }: SpeedNumberProps) {
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const formatted = format(value);
+  const prefix = formatted.slice(0, 1);
+  const text = formatted.slice(1);
+
+  // The longest text so far. Cells are kept when the number gets shorter, so they can fade out.
+  const [template, setTemplate] = useState(text);
+  if (text.length > template.length) setTemplate(text);
+
+  const elements = useRef<(HTMLElement | null)[]>([]);
+  const cells = useRef<Cell[]>([]);
+  const shownValue = useRef(value);
+  const frame = useRef(0);
+
+  useLayoutEffect(() => {
+    const isFirst = cells.current.length === 0;
+
+    retarget(cells.current, text, value < shownValue.current ? -1 : 1);
+    shownValue.current = value;
+    cancelAnimationFrame(frame.current);
+
+    if (isFirst || reducedMotion) {
+      settle(cells.current);
+      paint(cells.current, elements.current);
+      return;
+    }
+
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.max(now - last, 0) / 1000;
+      last = now;
+
+      let moving = false;
+      cells.current.forEach((cell, place) => {
+        // Higher places are stiffer, so the number settles from left to right.
+        const settled = [
+          advance(cell.digit, 5.5 + place * 0.4, dt),
+          advance(cell.x, 9, dt),
+          advance(cell.opacity, 9, dt),
+        ];
+        if (settled.includes(false)) moving = true;
+      });
+
+      paint(cells.current, elements.current);
+      if (moving) frame.current = requestAnimationFrame(tick);
+    };
+    frame.current = requestAnimationFrame(tick);
+  }, [value, text, reducedMotion]);
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  return (
+    <span className={cn("inline-flex whitespace-nowrap tabular-nums", className)} {...restProps}>
+      {prefix}
+      <span className="relative">
+        {/* Gives the cells, which are out of flow, a line and a baseline to sit on. */}
+        {"\u200b"}
+        {[...template].reverse().map((char, place) => (
+          <span
+            key={place}
+            ref={(element) => {
+              elements.current[place] = element;
+            }}
+            className="absolute left-0 top-0 text-center"
+            style={{ width: `${isDigit(char) ? DIGIT_WIDTH : SEPARATOR_WIDTH}em` }}
+          >
+            {isDigit(char) ? (
+              <>
+                <span className="absolute inset-0" />
+                <span className="absolute inset-0" />
+              </>
+            ) : (
+              char
+            )}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}

@@ -8,6 +8,7 @@ import { Blobatar, gaze } from "@/components/common/Blobatar";
 import { Blog } from "@/components/common/Blog";
 import { Containers, Row } from "@/components/common/Container";
 import { DashedBorder } from "@/components/common/DashedBorder";
+import { EthPriceTicker } from "@/components/common/EthPriceTicker";
 import { MyProfile } from "@/components/common/MyProfile";
 import { OpenSource } from "@/components/common/OpenSource";
 import { AnchorUnderline, H1, Paragraph } from "@/components/typography";
@@ -36,7 +37,8 @@ export function meta({ matches }: Route.MetaArgs) {
 export default function Home() {
   return (
     <div className="flex flex-col">
-      <Section>
+      {/* The offsets sit the price just right of the fixed theme toggler, centered on it. */}
+      <Section overlay={<EthPriceTicker className="absolute bottom-7.5 left-19" />}>
         <HiJumbotronFull />
       </Section>
       <Section>
@@ -55,7 +57,12 @@ export default function Home() {
   );
 }
 
-function Section({ className, children, ...restProps }: React.ComponentProps<"section">) {
+type SectionProps = React.ComponentProps<"section"> & {
+  /** Positioned against the dashed frame rather than the content column. */
+  overlay?: React.ReactNode;
+};
+
+function Section({ className, children, overlay, ...restProps }: SectionProps) {
   return (
     <section className={cn("flex min-h-screen p-2 md:p-4", className)} {...restProps}>
       <div className="flex w-full relative">
@@ -65,6 +72,7 @@ function Section({ className, children, ...restProps }: React.ComponentProps<"se
         <Containers>
           <Row className="relative">{children}</Row>
         </Containers>
+        {overlay}
       </div>
     </section>
   );
