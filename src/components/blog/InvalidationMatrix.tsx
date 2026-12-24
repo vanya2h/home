@@ -24,7 +24,7 @@ function cellStyle(value: number) {
 export function InvalidationMatrix() {
   return (
     <BlogPanel as="figure" className="my-8 w-full">
-      <figcaption className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+      <figcaption className="font-heading text-xl font-semibold tracking-normal text-foreground sm:text-2xl">
         How many invalidation edges you maintain
       </figcaption>
       <p className="mt-2 mb-6 text-sm text-foreground/60">
@@ -72,7 +72,7 @@ export function InvalidationMatrix() {
         <span>cache keys holding it →</span>
       </div>
 
-      <figcaption className="mt-8 border-t border-foreground/20 pt-6 text-xs leading-relaxed text-foreground/50">
+      <figcaption className="mt-8 border-t border-foreground/20 pt-6 text-xs leading-relaxed tracking-wide text-foreground/50">
         Every cell is <strong className="text-foreground/60">W × K</strong> and nothing else — no fitted curve, no
         assumption about how one grows with the other. Find your own app on the grid: eight views of an entity with six
         writes on it is 48 relationships to wire by hand and keep in your head.
