@@ -116,7 +116,7 @@ function paint(cells: Cell[], elements: (HTMLElement | null)[]) {
 
 export type SpeedNumberProps = Omit<React.ComponentProps<"span">, "children"> & {
   value: number;
-  /** Must return a one-character prefix followed by digits and separators, like `$1,234.56`. */
+  /** Must return at most a one-character prefix followed by digits and separators, like `$1,234.56` or `1,234.56`. */
   format: (value: number) => string;
   /** Sits before the prefix and moves with it when the digit count changes. */
   label?: React.ReactNode;
@@ -134,8 +134,9 @@ export type SpeedNumberProps = Omit<React.ComponentProps<"span">, "children"> & 
 export function SpeedNumber({ value, format, label, className, ...restProps }: SpeedNumberProps) {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const formatted = format(value);
-  const prefix = formatted.slice(0, 1);
-  const text = formatted.slice(1);
+  // A one-character prefix, or empty when the formatted value starts with a digit or separator.
+  const prefix = /^[0-9.,]/.test(formatted) ? "" : formatted.slice(0, 1);
+  const text = formatted.slice(prefix.length);
 
   // The longest text so far. Cells are kept when the number gets shorter, so they can fade out.
   const [template, setTemplate] = useState(text);

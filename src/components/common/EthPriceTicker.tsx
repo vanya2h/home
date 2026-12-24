@@ -10,6 +10,11 @@ import { cn } from "@/lib/utils";
 const DESKTOP_QUERY = "(min-width: 48rem) and (min-height: 35rem), (min-width: 64rem)";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+/** Like `usd`, without the dollar sign: the label above the number carries the meaning. */
+const plainUsd = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
 
 type EthPriceTickerProps = { className?: string };
 
@@ -26,17 +31,17 @@ function LiveEthPrice({ className }: EthPriceTickerProps) {
 
   return (
     <div
-      className={cn("pointer-events-none select-none animate-micro-scale-fade motion-reduce:animate-none", className)}
+      className={cn(
+        "pointer-events-none text-right select-none animate-micro-scale-fade motion-reduce:animate-none",
+        className,
+      )}
     >
-      {/* Deliberately not a live region: the price changes every few seconds. */}
+      {/* Deliberately not a live region: the price changes once a minute. */}
       <span className="sr-only">Ethereum price: {usd.format(price)}</span>
-      <SpeedNumber
-        aria-hidden
-        className="block text-lg font-medium opacity-80"
-        value={price}
-        format={usd.format}
-        label={<span className="mr-2 text-sm font-normal text-foreground/75">ETH</span>}
-      />
+      <span aria-hidden className="mb-1 block text-sm font-medium tracking-wider uppercase text-foreground/60">
+        ETH price
+      </span>
+      <SpeedNumber aria-hidden className="block text-3xl font-bold" value={price} format={plainUsd.format} />
     </div>
   );
 }
