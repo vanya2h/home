@@ -150,8 +150,6 @@
   --color-surface-border: var(--surface-border);
   --color-surface-panel: var(--surface-panel);
   --color-surface-panel-border: var(--surface-panel-border);
-  --color-grid-line: var(--grid-line);
-  --color-grid-fill: var(--grid-fill);
 }
 
 :root {
@@ -193,8 +191,6 @@
   --surface-border: oklch(1 0 0 / 0.85);
   --surface-panel: oklch(1 0 0 / 0.75);
   --surface-panel-border: oklch(1 0 0 / 0.9);
-  --grid-line: oklch(0 0 0 / 0.07);
-  --grid-fill: oklch(0 0 0 / 0.025);
   --mesh-opacity: 0.6;
   --glitch-flicker: #8c2f56;
 }
@@ -232,8 +228,6 @@
   --surface-border: oklch(1 0 0 / 0.15);
   --surface-panel: oklch(0 0 0 / 0.7);
   --surface-panel-border: oklch(1 0 0 / 0.1);
-  --grid-line: oklch(1 0 0 / 0.06);
-  --grid-fill: oklch(1 0 0 / 0.02);
   --mesh-opacity: 0.5;
   --glitch-flicker: #a2496c;
 }
@@ -342,8 +336,6 @@ html[data-theme-vt="active"]::view-transition-new(root) {
   body {
     /* Matches the PageBackground base so overscroll doesn't flash a different color. */
     @apply bg-background text-foreground;
-    /* Containing block for PageBackground's grid layer, so it spans the whole document. */
-    position: relative;
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);

@@ -1,12 +1,10 @@
-/** Width of one line in CSS pixels: a third of a background grid cell, so the two line up in scale. */
+import { createShaderProgram } from "@/lib/shaderProgram";
+
+/** Width of one line in CSS pixels. */
 export const LINE_WIDTH = 6;
 
-const VERTEX_SHADER = `
-attribute vec2 aPosition;
-void main() {
-  gl_Position = vec4(aPosition, 0.0, 1.0);
-}
-`;
+/** Time a ring takes to grow from the centre to past the edges. */
+export const LOOP_MS = 9000;
 
 /**
  * Rings of light growing from the centre, seen through a screen of vertical lines. Every line runs a
@@ -100,70 +98,17 @@ export type TextLayout = keyof typeof TEXT_AREAS;
 
 export type ShaderLinesLook = { isDark: boolean; textLayout: TextLayout };
 
-function compile(gl: WebGLRenderingContext, type: number, source: string) {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  return shader;
-}
+export function createShaderLinesRenderer(canvas: HTMLCanvasElement) {
+  const program = createShaderProgram(canvas, FRAGMENT_SHADER, ["uPhase", "uDark", "uTextArea"]);
+  if (!program) return null;
 
-export type ShaderLinesRenderer = {
-  /**
-   * `phase` is the position in the loop, from 0 to 1. Returns false when the context is gone and
-   * nothing was drawn.
-   */
-  draw: (phase: number, look: ShaderLinesLook) => boolean;
-  dispose: () => void;
-};
-
-/** Returns null when WebGL is unavailable or the shader doesn't build on this device. */
-export function createShaderLinesRenderer(canvas: HTMLCanvasElement): ShaderLinesRenderer | null {
-  const gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false });
-  if (!gl || gl.isContextLost()) return null;
-
-  // Browsers cap live contexts per page, so hand it back instead of waiting for GC.
-  const dispose = () => gl.getExtension("WEBGL_lose_context")?.loseContext();
-
-  const program = gl.createProgram();
-  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
-  const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
-  if (!program || !vertex || !fragment) {
-    dispose();
-    return null;
-  }
-  gl.attachShader(program, vertex);
-  gl.attachShader(program, fragment);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.warn("Background shader failed to build", gl.getShaderInfoLog(fragment));
-    dispose();
-    return null;
-  }
-  gl.useProgram(program);
-
-  // One triangle that covers the whole frame
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const position = gl.getAttribLocation(program, "aPosition");
-  gl.enableVertexAttribArray(position);
-  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-
-  const size = gl.getUniformLocation(program, "uSize");
-  const phaseAt = gl.getUniformLocation(program, "uPhase");
-  const dark = gl.getUniformLocation(program, "uDark");
-  const textArea = gl.getUniformLocation(program, "uTextArea");
-
-  const draw = (phase: number, { isDark, textLayout }: ShaderLinesLook) => {
-    if (gl.isContextLost()) return false;
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform2f(size, canvas.width, canvas.height);
-    gl.uniform1f(phaseAt, phase);
-    gl.uniform1f(dark, isDark ? 1 : 0);
-    gl.uniform2fv(textArea, TEXT_AREAS[textLayout]);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    return true;
+  return {
+    dispose: program.dispose,
+    draw: (time: number, { isDark, textLayout }: ShaderLinesLook) =>
+      program.draw((gl, at) => {
+        gl.uniform1f(at.uPhase, (time / LOOP_MS) % 1);
+        gl.uniform1f(at.uDark, isDark ? 1 : 0);
+        gl.uniform2fv(at.uTextArea, TEXT_AREAS[textLayout]);
+      }),
   };
-
-  return { draw, dispose };
 }
