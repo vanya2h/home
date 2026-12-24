@@ -1,16 +1,15 @@
 import { GitHubLogoIcon, LinkedInLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";
-import { idle } from "blobatar/expression";
 import { Download, FileText, Send } from "lucide-react";
-import React, { memo, useEffect, useRef } from "react";
+import React, { memo } from "react";
 import type { Route } from "./+types";
 
-import { Blobatar, gaze } from "@/components/common/Blobatar";
 import { Blog } from "@/components/common/Blog";
 import { Containers, Row } from "@/components/common/Container";
 import { DashedBorder } from "@/components/common/DashedBorder";
 import { EthPriceTicker } from "@/components/common/EthPriceTicker";
 import { MyProfile } from "@/components/common/MyProfile";
 import { OpenSource } from "@/components/common/OpenSource";
+import { SpikeAvatar } from "@/components/common/SpikeAvatar";
 import { AnchorUnderline, H1, Paragraph } from "@/components/typography";
 import { GlitchCharReveal } from "@/components/typography/FlickerText";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -79,30 +78,11 @@ function Section({ className, children, overlay, ...restProps }: SectionProps) {
 }
 
 const HiJumbotronFull = memo(function HiJumbotronFull() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const svg = containerRef.current?.querySelector<SVGSVGElement>("svg");
-    if (!svg) return;
-    const g = gaze(svg, { target: "pointer" });
-    return () => g.stop();
-  }, []);
-
   return (
     <div className="flex flex-col text-center items-center justify-center">
-      <div
-        ref={containerRef}
-        className="relative mb-8 p-4 rounded-4xl overflow-hidden"
-        style={{ "--mo-track-travel": "4px" } as React.CSSProperties}
-      >
-        <Blobatar
-          expression={idle}
-          contrast
-          background="squircle"
-          name="7"
-          animate="hover"
-          className="w-32 h-32 select-none animate-micro-scale-fade"
-        />
+      <div className="relative mb-8 p-4 rounded-4xl overflow-hidden">
+        {/* Above the border, which would otherwise swallow the hover. */}
+        <SpikeAvatar className="z-10 w-32 h-32 animate-micro-scale-fade" />
         <DashedBorder className="animate-micro-scale-fade" />
       </div>
       <H1 className="text-3xl mb-4 text-foreground/90 tracking-wide font-primary">
