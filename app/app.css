@@ -193,6 +193,8 @@
   --surface-panel-border: oklch(1 0 0 / 0.9);
   --mesh-opacity: 0.6;
   --glitch-flicker: #8c2f56;
+  /* --primary, deepened: at its own lightness, body text falls under 3:1 on the mesh background. */
+  --selection-fill: oklch(0.37 0.16 300.665);
 }
 
 .dark {
@@ -230,6 +232,7 @@
   --surface-panel-border: oklch(1 0 0 / 0.1);
   --mesh-opacity: 0.5;
   --glitch-flicker: #a2496c;
+  --selection-fill: var(--primary);
 }
 
 /*
