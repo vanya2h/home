@@ -3,9 +3,8 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 
-/** Fixed cell widths in em, so digits never nudge their neighbours. Wider than the body font's own
- * digits, for a loosely spaced number. A wider font, like the hero display font, needs wider cells. */
-const DIGIT_WIDTH = 0.8;
+/** Fixed cell widths in em, so digits never nudge their neighbours. */
+const DIGIT_WIDTH = 0.64;
 const SEPARATOR_WIDTH = 0.4;
 /** How far a digit slides, in em, while the next one takes its place. */
 const DIGIT_TRAVEL = 0.6;
