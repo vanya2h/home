@@ -8,6 +8,7 @@ import { Blobatar, gaze } from "@/components/common/Blobatar";
 import { Blog } from "@/components/common/Blog";
 import { Containers, Row } from "@/components/common/Container";
 import { DashedBorder } from "@/components/common/DashedBorder";
+import { Selectable, SelectionGroup } from "@/components/common/DirectionalSelection";
 import { MyProfile } from "@/components/common/MyProfile";
 import { OpenSource } from "@/components/common/OpenSource";
 import { AnchorUnderline, H1, Paragraph } from "@/components/typography";
@@ -81,7 +82,7 @@ const HiJumbotronFull = memo(function HiJumbotronFull() {
   }, []);
 
   return (
-    <div className="flex flex-col text-center items-center justify-center">
+    <SelectionGroup className="flex flex-col text-center items-center justify-center">
       <div
         ref={containerRef}
         className="relative mb-8 p-4 rounded-4xl overflow-hidden"
@@ -97,14 +98,24 @@ const HiJumbotronFull = memo(function HiJumbotronFull() {
         />
         <DashedBorder className="animate-micro-scale-fade" />
       </div>
-      <H1 className="text-3xl mb-4 text-foreground/90 tracking-wide font-primary">
-        <GlitchCharReveal words="Vanya2h" />
-      </H1>
-      <Paragraph className="text-foreground/80 mb-4 animate-mask-reveal-up" style={{ animationDelay: "500ms" }}>
-        Senior <span className="line-through">over</span>engineer, DeFi builder, cypherpunk enthusiast, occasional
-        thinker and a little bit of writer. Based in <span className="text-foreground/50 line-through">Moscow</span> →
-        Lisbon.
-      </Paragraph>
+      <Selectable>
+        <H1 className="text-3xl mb-4 text-foreground/90 tracking-wide font-primary">
+          <GlitchCharReveal words="Vanya2h" />
+        </H1>
+      </Selectable>
+      <Selectable>
+        <Paragraph
+          className="group text-foreground/80 data-selected:text-foreground transition-colors duration-300 mb-4 animate-mask-reveal-up"
+          style={{ animationDelay: "500ms" }}
+        >
+          Senior <span className="line-through">over</span>engineer, DeFi builder, cypherpunk enthusiast, occasional
+          thinker and a little bit of writer. Based in{" "}
+          <span className="text-foreground/50 group-data-selected:text-foreground/90 transition-colors duration-300 line-through">
+            Moscow
+          </span>{" "}
+          → Lisbon.
+        </Paragraph>
+      </Selectable>
 
       <div className="animate-micro-scale-fade" style={{ animationDelay: "800ms" }}>
         <span className="text-foreground/80 text-sm md:text-lg">
@@ -164,7 +175,7 @@ const HiJumbotronFull = memo(function HiJumbotronFull() {
           </span>
         </span>
       </div>
-    </div>
+    </SelectionGroup>
   );
 });
 
