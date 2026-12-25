@@ -11,3 +11,11 @@
 
 .superpowers/
 .claude/
+
+# Licensed fonts: this repo is public, so font files must never be committed
+/public/fonts/
+*.otf
+*.ttf
+*.woff
+*.woff2
+*.eot

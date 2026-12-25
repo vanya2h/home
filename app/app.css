@@ -2,8 +2,37 @@
 @import "tw-animate-css";
 @import "highlight.js/styles/atom-one-dark.css";
 
+/*
+ * Suisse Intl is licensed and this repo is public, so the files in public/fonts/ are git-ignored:
+ * never commit them, in any format. Without them the site falls back to the next font in --font-sans.
+ */
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("/fonts/suisse-intl/SuisseIntl-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("/fonts/suisse-intl/SuisseIntl-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The heaviest cut we have, so it also covers 600 and the 800 that headings ask for. */
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("/fonts/suisse-intl/SuisseIntl-Bold.otf") format("opentype");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: "Inter Tight", sans-serif;
+  --font-sans: "Suisse Intl", "Helvetica Neue", Arial, sans-serif;
 }
 
 @keyframes fadeIn {
@@ -88,7 +117,7 @@
   }
 
   .font-heading {
-    font-family: "Inter Tight", sans-serif;
+    font-family: var(--font-sans);
     font-weight: 800;
     font-style: normal;
   }

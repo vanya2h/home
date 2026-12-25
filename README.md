@@ -14,6 +14,13 @@ corepack pnpm install
 pnpm dev
 ```
 
+## Fonts
+
+The site uses Suisse Intl, a licensed font that is not in this repo. Without it, `pnpm dev` and `pnpm build` still work
+and text falls back to Helvetica Neue or Arial. To use it locally, put the files listed in `scripts/suisse-intl.sha256`
+in `public/fonts/suisse-intl/`, which git ignores. The Docker build downloads them from a private bucket and fails if it
+can't.
+
 ## Scripts
 
 | Script        | Command            | Description                  |
