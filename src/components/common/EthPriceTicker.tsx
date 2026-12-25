@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Tailwind's `md` and up, minus viewports so short and narrow (phones held sideways) that the hero
  * text reaches the ticker. Not a CSS variant, because small screens shouldn't request the price at all.
  */
-const DESKTOP_QUERY = "(min-width: 48rem) and (min-height: 35rem), (min-width: 64rem)";
+export const ETH_PRICE_QUERY = "(min-width: 48rem) and (min-height: 35rem), (min-width: 64rem)";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 /** Like `usd`, without the dollar sign: the label above the number carries the meaning. */
@@ -20,7 +20,7 @@ type EthPriceTickerProps = { className?: string };
 
 /** Live ETH price, anchored to its right edge. Renders nothing on small screens, or until the first price has loaded. */
 export function EthPriceTicker(props: EthPriceTickerProps) {
-  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  const isDesktop = useMediaQuery(ETH_PRICE_QUERY);
 
   return isDesktop ? <LiveEthPrice {...props} /> : null;
 }
