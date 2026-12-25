@@ -18,7 +18,6 @@ precision highp float;
 
 uniform vec2 uSize;
 uniform float uPhase;
-uniform float uDark;
 uniform vec2 uTextArea;
 
 const float LINE_WIDTH = ${LINE_WIDTH.toFixed(1)};
@@ -81,9 +80,9 @@ void main() {
   if (size.x >= PRICE_FROM_WIDTH) loud *= outside(position - size * vec2(0.5, -0.5), PRICE_AREA);
   light *= mix(QUIET, 1.0, loud);
 
-  // Premultiplied. Dark theme: the light itself. Light theme: the same light taken away from white.
+  // Premultiplied
   float alpha = max(light.r, max(light.g, light.b));
-  gl_FragColor = vec4(mix(alpha - light, light, uDark), alpha);
+  gl_FragColor = vec4(light, alpha);
 }
 `;
 
@@ -96,18 +95,17 @@ const TEXT_AREAS = {
 
 export type TextLayout = keyof typeof TEXT_AREAS;
 
-export type ShaderLinesLook = { isDark: boolean; textLayout: TextLayout };
+export type ShaderLinesLook = { textLayout: TextLayout };
 
 export function createShaderLinesRenderer(canvas: HTMLCanvasElement) {
-  const program = createShaderProgram(canvas, FRAGMENT_SHADER, ["uPhase", "uDark", "uTextArea"]);
+  const program = createShaderProgram(canvas, FRAGMENT_SHADER, ["uPhase", "uTextArea"]);
   if (!program) return null;
 
   return {
     dispose: program.dispose,
-    draw: (time: number, { isDark, textLayout }: ShaderLinesLook) =>
+    draw: (time: number, { textLayout }: ShaderLinesLook) =>
       program.draw((gl, at) => {
         gl.uniform1f(at.uPhase, (time / LOOP_MS) % 1);
-        gl.uniform1f(at.uDark, isDark ? 1 : 0);
         gl.uniform2fv(at.uTextArea, TEXT_AREAS[textLayout]);
       }),
   };

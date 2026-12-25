@@ -2,7 +2,6 @@ import type { MotionValue } from "motion/react";
 import { motion, useAnimationFrame, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-import { useIsDark } from "@/hooks/useIsDark";
 import { cn } from "@/lib/utils";
 
 export type BlobOrigin = {
@@ -15,10 +14,7 @@ export type BlobOrigin = {
 export type BlobMargin = number | { top?: number; right?: number; bottom?: number; left?: number };
 
 export type FluidBlobsProps = {
-  /** Blob colors. Wins over lightColors/darkColors when set. */
   colors?: string[];
-  lightColors?: string[];
-  darkColors?: string[];
   /** Per-blob diameter in px at scale 1 (a 224px-tall container). */
   sizes?: number | number[];
   /** Gaussian blur in px at scale 1. */
@@ -30,8 +26,7 @@ export type FluidBlobsProps = {
   className?: string;
 };
 
-const DEFAULT_LIGHT = ["#ffb3c6", "#e8b4f0", "#ffd6a5", "#ffc8dd"];
-const DEFAULT_DARK = ["#ff6b8a", "#c084f5", "#d44d8a", "#ff96a9"];
+const DEFAULT_COLORS = ["#ff6b8a", "#c084f5", "#d44d8a", "#ff96a9"];
 
 // Seven hand-tuned personalities, cycled over the color list so no two adjacent
 // blobs drift, spring or pulse in lockstep.
@@ -85,16 +80,13 @@ function resolveMargin(margin: BlobMargin) {
 }
 
 export function FluidBlobs({
-  colors,
-  lightColors = DEFAULT_LIGHT,
-  darkColors = DEFAULT_DARK,
+  colors = DEFAULT_COLORS,
   sizes,
   blur = 55,
   origins,
   margin = 0,
   className,
 }: FluidBlobsProps) {
-  const isDark = useIsDark();
   const containerRef = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 384, h: REFERENCE_HEIGHT });
 
@@ -148,14 +140,13 @@ export function FluidBlobs({
   const time = useMotionValue(0);
   useAnimationFrame((t) => time.set(t));
 
-  const palette = colors ?? (isDark ? darkColors : lightColors);
   // Keep the blobs proportional: the same component backs a full blog header
   // and a 128px list thumbnail.
   const scale = Math.min(2, Math.max(0.4, box.h / REFERENCE_HEIGHT));
 
   return (
     <div ref={containerRef} className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}>
-      {palette.map((color, index) => {
+      {colors.map((color, index) => {
         const size = Array.isArray(sizes) ? sizes[index] : sizes;
 
         return (

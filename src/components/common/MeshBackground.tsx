@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 
 import { ShaderLines } from "@/components/common/ShaderLines";
-import { useIsDark } from "@/hooks/useIsDark";
 import { cn } from "@/lib/utils";
 
 /**
@@ -63,7 +62,6 @@ function useScrollFadeOut() {
 
 export function MeshBackground({ className }: { className?: string }) {
   const { ref, isFadedOut } = useScrollFadeOut();
-  const isDark = useIsDark();
   const isHome = useLocation().pathname === "/";
 
   return (
@@ -81,7 +79,7 @@ export function MeshBackground({ className }: { className?: string }) {
     >
       <div className="h-full w-full" style={{ opacity: "var(--mesh-opacity)" }}>
         {/* Paused once faded out, so the rest of the page scrolls without a WebGL redraw every frame. */}
-        <ShaderLines isDark={isDark} textLayout={isHome ? "hero" : "article"} isPaused={isFadedOut} />
+        <ShaderLines textLayout={isHome ? "hero" : "article"} isPaused={isFadedOut} />
       </div>
     </div>
   );

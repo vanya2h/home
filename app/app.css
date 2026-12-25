@@ -2,8 +2,6 @@
 @import "tw-animate-css";
 @import "highlight.js/styles/atom-one-dark.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme {
   --font-sans: "Inter Tight", sans-serif;
 }
@@ -153,51 +151,9 @@
 }
 
 :root {
+  /* Makes scrollbars and form controls dark too. */
+  color-scheme: dark;
   --radius: 0.625rem;
-  --background: oklch(0.985 0 0);
-  --foreground: oklch(0.21 0.006 285.885);
-  --card: oklch(0.97 0.01 285);
-  --card-foreground: oklch(0.21 0.006 285.885);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.52 0.16 300.665);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.93 0.012 285);
-  --muted-foreground: oklch(0.45 0.02 285);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0 0 0 / 0.12);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.52 0.16 300.665);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-
-  --surface: oklch(1 0 0 / 0.55);
-  --surface-hover: oklch(1 0 0 / 0.72);
-  --surface-border: oklch(1 0 0 / 0.85);
-  --surface-panel: oklch(1 0 0 / 0.75);
-  --surface-panel-border: oklch(1 0 0 / 0.9);
-  --mesh-opacity: 0.6;
-  --glitch-flicker: #8c2f56;
-  /* --primary, deepened: at its own lightness, body text falls under 3:1 on the mesh background. */
-  --selection-fill: oklch(0.37 0.16 300.665);
-}
-
-.dark {
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(96.115% 0.00011 271.152);
   --card: oklch(46.161% 0.19066 273.37);
@@ -216,6 +172,11 @@
   --border: oklch(53.845% 0.14619 277.135);
   --input: oklch(1 0 0 / 0.15);
   --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.21 0.006 285.885);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.985 0 0);
@@ -232,104 +193,6 @@
   --surface-panel-border: oklch(1 0 0 / 0.1);
   --mesh-opacity: 0.5;
   --glitch-flicker: #a2496c;
-  --selection-fill: var(--primary);
-}
-
-/*
- * Theme switch (ThemeSwitch.tsx). The selected option comes from <html data-theme-choice>, set by
- * the no-flash script, so it is marked correctly before React hydrates.
- */
-.theme-switch {
-  --marker-position: 0;
-  --switch-tint: oklch(1 0 0 / 0.55);
-  --switch-rim: oklch(0 0 0 / 0.1);
-  --marker-tint: oklch(1 0 0 / 0.5);
-  --marker-rim: oklch(0 0 0 / 0.18);
-  --marker-light: oklch(1 0 0 / 0.95);
-
-  .dark & {
-    --switch-tint: oklch(0.2 0.02 285 / 0.5);
-    --switch-rim: oklch(1 0 0 / 0.14);
-    --marker-tint: oklch(1 0 0 / 0.1);
-    --marker-rim: oklch(1 0 0 / 0.22);
-    --marker-light: oklch(1 0 0 / 0.5);
-  }
-}
-html[data-theme-choice="light"] .theme-switch {
-  --marker-position: 1;
-}
-html[data-theme-choice="dark"] .theme-switch {
-  --marker-position: 2;
-}
-
-.theme-switch-body {
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  -webkit-backdrop-filter: blur(5px) saturate(1.5);
-  backdrop-filter: blur(5px) saturate(1.5);
-  background: var(--switch-tint);
-  box-shadow:
-    0 0 0 1px var(--switch-rim),
-    0 6px 20px oklch(0 0 0 / 0.14),
-    inset 0 1px 0 var(--marker-light);
-}
-
-.theme-switch-marker {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  transform: translateX(calc(var(--marker-position) * 40px));
-  background: linear-gradient(160deg, var(--marker-tint), transparent 55%, var(--marker-tint));
-  box-shadow:
-    0 0 0 1px var(--marker-rim),
-    0 2px 6px oklch(0 0 0 / 0.14),
-    inset 0 1px 1px var(--marker-light),
-    inset 0 -1px 1px color-mix(in srgb, var(--marker-light) 45%, transparent);
-}
-
-.theme-switch span[data-option] {
-  color: color-mix(in srgb, var(--foreground) 72%, transparent);
-  transition: color 0.2s ease;
-}
-.theme-switch:has(input[data-option="system"]:hover) span[data-option="system"],
-.theme-switch:has(input[data-option="light"]:hover) span[data-option="light"],
-.theme-switch:has(input[data-option="dark"]:hover) span[data-option="dark"],
-html:not([data-theme-choice="light"], [data-theme-choice="dark"]) .theme-switch span[data-option="system"],
-html[data-theme-choice="light"] .theme-switch span[data-option="light"],
-html[data-theme-choice="dark"] .theme-switch span[data-option="dark"] {
-  color: var(--foreground);
-}
-
-/*
- * The theme toggler drives its own clip-path animation on ::view-transition-new(root),
- * so the default cross-fade must be disabled or the two fight each other.
- */
-/* Lets a click through to the theme switch while the reveal is still playing. */
-::view-transition {
-  pointer-events: none;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-/* Keeps the transition group alive as long as the clip-path animation the toggler runs. */
-html[data-theme-vt="active"]::view-transition-group(root) {
-  animation-duration: var(--theme-vt-duration, 400ms);
-}
-
-/*
- * Pre-animation state. Without it Firefox paints the incoming theme unclipped in the frame
- * between the snapshot and the toggler's ready.then() animation.
- */
-html[data-theme-vt="active"]::view-transition-new(root) {
-  clip-path: var(--theme-vt-clip-from);
 }
 
 @layer base {
@@ -417,12 +280,8 @@ html[data-theme-vt="active"]::view-transition-new(root) {
  * Shares the frame of the standalone blocks in a post — see BlogPanel, which these values track:
  * my-8, rounded-2xl, p-6 sm:p-8, and a border at 20% strength.
  *
- * The fill is the one property that deliberately diverges. Code blocks stay dark in both themes,
- * because highlight.js is loaded with a single dark syntax theme (atom-one-dark, imported above)
- * and a light background here would put light-on-light tokens in the block. The border is fixed
- * white rather than derived from --foreground for the same reason: it has to read against this
- * block's own dark fill, not the page's. Both together make a pre look like a dark-theme
- * BlogPanel whichever theme the page is in, which is what "deliberately dark" should look like.
+ * The fill is the one property that deliberately diverges: it is the solid page colour, so the
+ * syntax colours (atom-one-dark, imported above) always sit on the background they were made for.
  */
 .prose-blog pre {
   margin: 2rem 0;

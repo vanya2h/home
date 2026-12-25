@@ -3,11 +3,9 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 
-/** Fixed cell widths in em, so digits never nudge their neighbours. Tuned to the hero display font
- * (BBH Bartle, which the ETH price uses): its digits measure ~1.29em and its separators 0.4em, so
- * the cells sit a little wider to keep a hair of air between glyphs. */
-const DIGIT_WIDTH = 1.35;
-const SEPARATOR_WIDTH = 0.44;
+/** Fixed cell widths in em, so digits never nudge their neighbours. */
+const DIGIT_WIDTH = 0.64;
+const SEPARATOR_WIDTH = 0.3;
 /** How far a digit slides, in em, while the next one takes its place. */
 const DIGIT_TRAVEL = 0.6;
 

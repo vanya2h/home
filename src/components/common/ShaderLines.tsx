@@ -19,11 +19,10 @@ const LAYER: ShaderLayer<ShaderLinesLook> = {
 /** Animated vertical lines that light up in rings growing from the centre. Fills its container. */
 export function ShaderLines({
   className,
-  isDark,
   textLayout,
   isPaused,
 }: ShaderLinesLook & { isPaused: boolean; className?: string }) {
-  const hostRef = useShaderLayer(LAYER, { isDark, textLayout }, isPaused);
+  const hostRef = useShaderLayer(LAYER, { textLayout }, isPaused);
 
   return <div ref={hostRef} className={cn("relative h-full w-full overflow-hidden", className)} />;
 }

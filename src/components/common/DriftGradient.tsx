@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 
-import { useIsDark } from "@/hooks/useIsDark";
 import { type ShaderLayer, useShaderLayer } from "@/hooks/useShaderLayer";
 import { createDriftGradientRenderer, type DriftGradientLook } from "@/lib/driftGradient";
 import { cn } from "@/lib/utils";
@@ -20,9 +19,8 @@ const LAYER: ShaderLayer<DriftGradientLook> = {
 
 /** Slowly drifting blue gradient with film grain. Fills its container, which should fill the screen. */
 export function DriftGradient({ className }: { className?: string }) {
-  const isDark = useIsDark();
   const pointer = useRef<{ x: number; y: number } | null>(null);
-  const hostRef = useShaderLayer(LAYER, { isDark, pointer });
+  const hostRef = useShaderLayer(LAYER, { pointer });
 
   useEffect(() => {
     const root = document.documentElement;

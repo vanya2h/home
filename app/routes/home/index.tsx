@@ -6,11 +6,10 @@ import type { Route } from "./+types";
 import { Blog } from "@/components/common/Blog";
 import { Containers, Row } from "@/components/common/Container";
 import { DashedBorder } from "@/components/common/DashedBorder";
-import { Selectable, SelectionGroup } from "@/components/common/DirectionalSelection";
 import { EthPriceTicker } from "@/components/common/EthPriceTicker";
+import { HeroAvatar } from "@/components/common/HeroAvatar";
 import { MyProfile } from "@/components/common/MyProfile";
 import { OpenSource } from "@/components/common/OpenSource";
-import { SpikeAvatar } from "@/components/common/SpikeAvatar";
 import { AnchorUnderline, H1, Paragraph } from "@/components/typography";
 import { GlitchCharReveal } from "@/components/typography/FlickerText";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -37,7 +36,7 @@ export function meta({ matches }: Route.MetaArgs) {
 export default function Home() {
   return (
     <div className="flex flex-col">
-      {/* Equal margins from the frame's bottom and right edges; the right one mirrors the theme toggler. */}
+      {/* Equal margins from the frame's bottom and right edges. */}
       <Section overlay={<EthPriceTicker className="absolute bottom-6 right-6" />}>
         <HiJumbotronFull />
       </Section>
@@ -80,30 +79,20 @@ function Section({ className, children, overlay, ...restProps }: SectionProps) {
 
 const HiJumbotronFull = memo(function HiJumbotronFull() {
   return (
-    <SelectionGroup className="flex flex-col text-center items-center justify-center">
+    <div className="flex flex-col text-center items-center justify-center">
       <div className="relative mb-8 p-4 rounded-4xl overflow-hidden">
         {/* Above the border, which would otherwise swallow the hover. */}
-        <SpikeAvatar className="z-10 w-32 h-32 animate-micro-scale-fade" />
+        <HeroAvatar />
         <DashedBorder className="animate-micro-scale-fade" />
       </div>
-      <Selectable>
-        <H1 className="text-3xl mb-4 text-foreground/90 tracking-wide font-primary">
-          <GlitchCharReveal words="Vanya2h" />
-        </H1>
-      </Selectable>
-      <Selectable>
-        <Paragraph
-          className="group text-foreground/80 data-selected:text-foreground transition-colors duration-300 mb-4 animate-mask-reveal-up"
-          style={{ animationDelay: "500ms" }}
-        >
-          Senior <span className="line-through">over</span>engineer, DeFi builder, cypherpunk enthusiast, occasional
-          thinker and a little bit of writer. Based in{" "}
-          <span className="text-foreground/50 group-data-selected:text-foreground/90 transition-colors duration-300 line-through">
-            Moscow
-          </span>{" "}
-          → Lisbon.
-        </Paragraph>
-      </Selectable>
+      <H1 className="text-3xl mb-4 text-foreground/90 tracking-wide font-primary">
+        <GlitchCharReveal words="Vanya2h" />
+      </H1>
+      <Paragraph className="text-foreground/80 mb-4 animate-mask-reveal-up" style={{ animationDelay: "500ms" }}>
+        Senior <span className="line-through">over</span>engineer, DeFi builder, cypherpunk enthusiast, occasional
+        thinker and a little bit of writer. Based in <span className="text-foreground/50 line-through">Moscow</span> →
+        Lisbon.
+      </Paragraph>
 
       <div className="animate-micro-scale-fade" style={{ animationDelay: "800ms" }}>
         <span className="text-foreground/80 text-sm md:text-lg">
@@ -163,7 +152,7 @@ const HiJumbotronFull = memo(function HiJumbotronFull() {
           </span>
         </span>
       </div>
-    </SelectionGroup>
+    </div>
   );
 });
 
