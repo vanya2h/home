@@ -89,11 +89,11 @@ function SelectableWord({ children }: { children: React.ReactNode }) {
 
 const HiJumbotronFull = memo(function HiJumbotronFull() {
   return (
-    <div className="flex flex-col text-center items-center justify-center">
-      <div className="relative mb-8 p-4 rounded-4xl overflow-hidden">
-        {/* Above the border, which would otherwise swallow the hover. */}
+    <div className="relative flex flex-col text-center items-center justify-center">
+      {/* The avatar only stays here with reduced motion on. Otherwise it drifts off, so it gets no frame or room. */}
+      <div className="relative mb-8 p-4 rounded-4xl overflow-hidden motion-safe:absolute motion-safe:bottom-full motion-safe:mb-0">
         <HeroAvatar />
-        <DashedBorder className="animate-micro-scale-fade" />
+        <DashedBorder className="motion-safe:hidden" />
       </div>
       <Selectable>
         <H1 className="text-3xl mb-4 text-foreground/90 tracking-wide font-primary">
