@@ -1,19 +1,26 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 
+import { LinkEmoji } from "@/components/common/LinkEmoji";
 import { SpikeAvatar } from "@/components/common/SpikeAvatar";
+import { useActiveLink } from "@/hooks/useActiveLink";
 import { cn } from "@/lib/utils";
 
 const useIsomorphicLayoutEffect = typeof document !== "undefined" ? useLayoutEffect : useEffect;
 
 /** The scroll distance the trip to the corner takes, as a share of the screen height. */
 const TRIP_LENGTH = 0.5;
+/** How much bigger the avatar gets at the very bottom of the page than it is in the corner before that. */
+const GROWTH = 2;
+/** The last stretch of the page where it grows, as a share of the screen height. */
+const GROWTH_LENGTH = 0.5;
 /** How long the avatar takes to catch up with the scroll. Turns jumps of a mouse wheel into movement. */
 const CATCH_UP_MS = 70;
 /** Closer than this to the target is less than a pixel away. */
 const ARRIVED = 0.0005;
 
 /**
- * The avatar in the hero, which travels to the bottom right corner as the page scrolls.
+ * The avatar in the hero, which travels to the bottom right corner as the page scrolls, and grows
+ * there once the page comes to its end.
  *
  * It's one element all the way. It's fixed to the corner, and a transform holds it back towards the
  * hero by however much of the trip is left. That goes for the top of the page too: if it only became
@@ -26,6 +33,7 @@ const ARRIVED = 0.0005;
 export function HeroAvatar() {
   const placeRef = useRef<HTMLDivElement>(null);
   const travellerRef = useRef<HTMLDivElement>(null);
+  const link = useActiveLink();
 
   // Before paint, so a page that loads scrolled down starts with the avatar in the corner.
   useIsomorphicLayoutEffect(() => {
@@ -36,6 +44,8 @@ export function HeroAvatar() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     /** 0 is the hero, 1 is the corner. */
     let progress = 0;
+    /** 0 is the usual size, 1 is fully grown. */
+    let growth = 0;
     let frame = 0;
     let last = 0;
 
@@ -43,6 +53,15 @@ export function HeroAvatar() {
       const target = window.scrollY / (document.documentElement.clientHeight * TRIP_LENGTH);
       if (reducedMotion.matches) return target >= 1 ? 1 : 0;
       return Math.min(Math.max(target, 0), 1);
+    };
+
+    const getGrowthTarget = () => {
+      // `innerHeight` rather than `clientHeight`, which on phones ignores that the address bar is gone.
+      const left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      // The browser can stop a fraction of a pixel short of the end.
+      if (left < 1) return 1;
+      if (reducedMotion.matches) return 0;
+      return Math.max(1 - left / (window.innerHeight * GROWTH_LENGTH), 0);
     };
 
     const render = () => {
@@ -63,16 +82,22 @@ export function HeroAvatar() {
       const angle = (progress * Math.PI) / 2;
       const left = x * (1 - Math.sin(angle));
       const top = y * Math.cos(angle);
-      traveller.style.transform = `translate(${left}px, ${top}px) scale(calc(1 - ${progress} * (1 - var(--corner-scale))))`;
+      // Only what has arrived grows, in case the page is so short that the two overlap.
+      const size = 1 + progress * growth * (GROWTH - 1);
+      traveller.style.transform = `translate(${left}px, ${top}px) scale(calc((1 - ${progress} * (1 - var(--corner-scale))) * ${size}))`;
     };
 
     const tick = (now: number) => {
       const target = getTarget();
-      progress += (target - progress) * (1 - Math.exp(-Math.min(now - last, 64) / CATCH_UP_MS));
+      const growthTarget = getGrowthTarget();
+      const step = 1 - Math.exp(-Math.min(now - last, 64) / CATCH_UP_MS);
+      progress += (target - progress) * step;
+      growth += (growthTarget - growth) * step;
       last = now;
       if (reducedMotion.matches || Math.abs(target - progress) < ARRIVED) progress = target;
+      if (reducedMotion.matches || Math.abs(growthTarget - growth) < ARRIVED) growth = growthTarget;
       render();
-      frame = progress === target ? 0 : requestAnimationFrame(tick);
+      frame = progress === target && growth === growthTarget ? 0 : requestAnimationFrame(tick);
     };
 
     const follow = () => {
@@ -82,10 +107,15 @@ export function HeroAvatar() {
     };
 
     progress = getTarget();
+    growth = getGrowthTarget();
     render();
 
     // Fonts and wrapping text move the place without a scroll or a window resize.
-    const observer = new ResizeObserver(render);
+    const observer = new ResizeObserver(() => {
+      render();
+      // The end of the page may have moved too.
+      follow();
+    });
     for (let element = place.parentElement; element; element = element.parentElement) observer.observe(element);
 
     window.addEventListener("scroll", follow, { passive: true });
@@ -114,7 +144,8 @@ export function HeroAvatar() {
           "data-[at=way]:pointer-events-none max-lg:data-[at=corner]:pointer-events-none",
         )}
       >
-        <SpikeAvatar className="w-32 h-32 animate-micro-scale-fade motion-reduce:animate-none" />
+        <SpikeAvatar excitedBy={link} className="w-32 h-32 animate-micro-scale-fade motion-reduce:animate-none" />
+        <LinkEmoji link={link} />
       </div>
     </div>
   );

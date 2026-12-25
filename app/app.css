@@ -86,7 +86,8 @@
     }
 
     &:hover svg,
-    &:active svg {
+    &:active svg,
+    &[data-selected] svg {
       opacity: 1;
     }
     padding-left: 2px;
@@ -94,10 +95,16 @@
     border-radius: 2px;
 
     border-bottom: 2px solid var(--color-primary);
+    transition: border-color 0.25s ease;
     background: color-mix(in srgb, var(--color-primary) 20%, transparent);
     &:hover,
     &:active {
       background: color-mix(in srgb, var(--color-primary) 40%, transparent);
+    }
+    /* The selection fill colours the text like the background, so a stronger one would hide it. */
+    &[data-selected] {
+      border-color: transparent;
+      background: color-mix(in srgb, var(--color-primary) 20%, transparent);
     }
   }
 
@@ -193,6 +200,7 @@
   --surface-panel-border: oklch(1 0 0 / 0.1);
   --mesh-opacity: 0.5;
   --glitch-flicker: #a2496c;
+  --selection-fill: var(--primary);
 }
 
 @layer base {
@@ -252,6 +260,14 @@
   color: color-mix(in srgb, var(--foreground) 90%, transparent);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+/* The selection frame takes over from the underline. Buttons have no underline and their own transition. */
+.prose-blog a:not([data-slot="button"]) {
+  transition: text-decoration-color 0.25s ease;
+
+  &[data-selected] {
+    text-decoration-color: transparent;
+  }
 }
 .prose-blog strong {
   color: var(--foreground);

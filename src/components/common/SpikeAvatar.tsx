@@ -127,8 +127,16 @@ function createPerformer(host: HTMLElement) {
  * or no wish for it: before hydration, without WebGL, between a lost context and its replacement,
  * and with reduced motion on.
  */
-export function SpikeAvatar({ className }: { className?: string }) {
+export function SpikeAvatar({
+  className,
+  excitedBy,
+}: {
+  className?: string;
+  /** Snaps each time this changes to something new. */
+  excitedBy?: unknown;
+}) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const chompRef = useRef<(() => void) | null>(null);
   const [isLive, setIsLive] = useState(false);
 
   useEffect(() => {
@@ -137,6 +145,7 @@ export function SpikeAvatar({ className }: { className?: string }) {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const performer = createPerformer(host);
+    chompRef.current = performer.chomp;
     let canvas: HTMLCanvasElement | null = null;
     let renderer: SpikeRenderer | null = null;
     let isOnScreen = false;
@@ -236,6 +245,7 @@ export function SpikeAvatar({ className }: { className?: string }) {
     host.addEventListener("pointerdown", performer.chomp);
 
     return () => {
+      chompRef.current = null;
       observer.disconnect();
       window.clearTimeout(retry);
       unmount();
@@ -248,6 +258,10 @@ export function SpikeAvatar({ className }: { className?: string }) {
       host.removeEventListener("pointerdown", performer.chomp);
     };
   }, []);
+
+  useEffect(() => {
+    if (excitedBy) chompRef.current?.();
+  }, [excitedBy]);
 
   return (
     <div ref={hostRef} className={cn("relative select-none", className)}>

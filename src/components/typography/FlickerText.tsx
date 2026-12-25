@@ -994,6 +994,8 @@ export const GlitchCharReveal = memo(function GlitchCharReveal(props: Partial<ty
                     ref={(el) => {
                       ghostRefs.current[wordEntry.globalWi] = el;
                     }}
+                    // The visible word changes width while it scrambles; this copy never does.
+                    data-settled-size
                     style={{
                       ...spanStyle,
                       letterSpacing: "0.05em",

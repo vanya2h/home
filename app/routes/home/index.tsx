@@ -6,11 +6,12 @@ import type { Route } from "./+types";
 import { Blog } from "@/components/common/Blog";
 import { Containers, Row } from "@/components/common/Container";
 import { DashedBorder } from "@/components/common/DashedBorder";
+import { INLINE_OUTSET, Selectable, SelectionGroup } from "@/components/common/DirectionalSelection";
 import { EthPriceTicker } from "@/components/common/EthPriceTicker";
 import { HeroAvatar } from "@/components/common/HeroAvatar";
 import { MyProfile } from "@/components/common/MyProfile";
 import { OpenSource } from "@/components/common/OpenSource";
-import { AnchorUnderline, H1, Paragraph } from "@/components/typography";
+import { AnchorUnderline, H1, InlineBadge, Paragraph, TEXT_SIZE } from "@/components/typography";
 import { GlitchCharReveal } from "@/components/typography/FlickerText";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { buildHomeJsonLd, buildMeta, siteUrlFromMatches } from "@/lib/seo";
@@ -35,7 +36,7 @@ export function meta({ matches }: Route.MetaArgs) {
 
 export default function Home() {
   return (
-    <div className="flex flex-col">
+    <SelectionGroup className="flex flex-col">
       {/* Equal margins from the frame's bottom and right edges. */}
       <Section overlay={<EthPriceTicker className="absolute bottom-6 right-6" />}>
         <HiJumbotronFull />
@@ -52,7 +53,7 @@ export default function Home() {
       <Section>
         <HireMeJumbotron />
       </Section>
-    </div>
+    </SelectionGroup>
   );
 }
 
@@ -68,12 +69,21 @@ function Section({ className, children, overlay, ...restProps }: SectionProps) {
         <div className="absolute inset-0 rounded-4xl overflow-hidden pointer-events-none">
           <DashedBorder />
         </div>
-        <Containers>
+        {/* Wider only from `xl`: below that the text would run under the avatar in the corner. */}
+        <Containers className="xl:max-w-4xl">
           <Row className="relative">{children}</Row>
         </Containers>
         {overlay}
       </div>
     </section>
+  );
+}
+
+function SelectableWord({ children }: { children: React.ReactNode }) {
+  return (
+    <Selectable outset={INLINE_OUTSET} focusable={false}>
+      <InlineBadge className="whitespace-nowrap">{children}</InlineBadge>
+    </Selectable>
   );
 }
 
@@ -85,17 +95,31 @@ const HiJumbotronFull = memo(function HiJumbotronFull() {
         <HeroAvatar />
         <DashedBorder className="animate-micro-scale-fade" />
       </div>
-      <H1 className="text-3xl mb-4 text-foreground/90 tracking-wide font-primary">
-        <GlitchCharReveal words="Vanya2h" />
-      </H1>
-      <Paragraph className="text-foreground/80 mb-4 animate-mask-reveal-up" style={{ animationDelay: "500ms" }}>
-        Senior <span className="line-through">over</span>engineer, DeFi builder, cypherpunk enthusiast, occasional
-        thinker and a little bit of writer. Based in <span className="text-foreground/50 line-through">Moscow</span> →
-        Lisbon.
-      </Paragraph>
+      <Selectable>
+        <H1 className="text-3xl mb-4 text-foreground/90 tracking-wide font-primary">
+          <GlitchCharReveal words="Vanya2h" />
+        </H1>
+      </Selectable>
+      <Selectable>
+        <Paragraph
+          className="group text-foreground/80 data-selected:text-foreground transition-colors duration-300 mb-4 animate-mask-reveal-up"
+          style={{ animationDelay: "500ms" }}
+        >
+          Senior{" "}
+          <SelectableWord>
+            <span className="line-through">over</span>engineer
+          </SelectableWord>
+          , <SelectableWord>DeFi builder</SelectableWord>, <SelectableWord>cypherpunk</SelectableWord> enthusiast,
+          occasional thinker and a little bit of writer. Based in{" "}
+          <span className="text-foreground/50 group-data-selected:text-foreground/90 transition-colors duration-300 line-through">
+            Moscow
+          </span>{" "}
+          → <SelectableWord>Lisbon</SelectableWord>.
+        </Paragraph>
+      </Selectable>
 
       <div className="animate-micro-scale-fade" style={{ animationDelay: "800ms" }}>
-        <span className="text-foreground/80 text-sm md:text-lg">
+        <span className={cn("text-foreground/80", TEXT_SIZE)}>
           <span className="text-nowrap">
             I push to{" "}
             <AnchorUnderline href="https://github.com/vanya2h" target="_blank">
@@ -177,7 +201,7 @@ function HireMeJumbotron({ ...restProps }: React.ComponentProps<"div">) {
 
   return (
     <div ref={ref} className="flex flex-col items-center" {...restProps}>
-      <div className="text-center text-lg md:text-2xl">
+      <div className={cn("text-center", TEXT_SIZE)}>
         {lines.map((line, i) =>
           React.cloneElement(line, {
             key: i,

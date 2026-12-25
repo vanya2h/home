@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import { isRouteErrorResponse, Link, type LoaderFunctionArgs, useRouteError } from "react-router";
 import type { Route } from "./+types/$slug";
 
+import { INLINE_OUTSET, Selectable, SelectionGroup } from "@/components/common/DirectionalSelection";
 import { ParallaxCoverHeader } from "@/components/common/ParallaxCoverHeader";
 import { AnchorUnderline } from "@/components/typography";
 import { getPost } from "@/lib/blog";
@@ -38,7 +39,7 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return <div className="relative flex min-h-screen flex-col">{children}</div>;
+  return <SelectionGroup className="flex min-h-screen flex-col">{children}</SelectionGroup>;
 }
 
 export default function BlogPost({ loaderData }: Route.ComponentProps) {
@@ -54,9 +55,14 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
         excerpt={loaderData.excerpt}
         date={loaderData.date}
       >
-        <Link to="/" className="inline-flex items-center gap-1 text-sm text-foreground/70 hover:text-foreground">
-          <ArrowLeft className="h-4 w-4" /> Back
-        </Link>
+        {/* Its own group: the cover is sticky and sits above the frame of the rest of the page. */}
+        <SelectionGroup className="w-fit">
+          <Selectable outset={INLINE_OUTSET}>
+            <Link to="/" className="inline-flex items-center gap-1 text-sm text-foreground/70 hover:text-foreground">
+              <ArrowLeft className="h-4 w-4" /> Back
+            </Link>
+          </Selectable>
+        </SelectionGroup>
       </ParallaxCoverHeader>
 
       <div className="relative flex-1">

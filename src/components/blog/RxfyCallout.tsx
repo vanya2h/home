@@ -1,4 +1,5 @@
 import { BlogPanel } from "@/components/blog/BlogPanel";
+import { SelectableLink } from "@/components/common/DirectionalSelection";
 import { Button } from "@/components/ui/Button";
 
 const DOCS = "https://rxfy.vanya2h.me";
@@ -32,37 +33,37 @@ export function RxfyCallout() {
           </p>
         </div>
         <Button asChild size="lg" variant="ghost">
-          <a href={GETTING_STARTED} target="_blank" style={{ textDecoration: "none" }} rel="noreferrer">
+          <SelectableLink href={GETTING_STARTED} target="_blank" style={{ textDecoration: "none" }} rel="noreferrer">
             Get started <span aria-hidden="true">→</span>
-          </a>
+          </SelectableLink>
         </Button>
       </div>
 
       <div className="mt-8 flex flex-wrap justify-center items-center gap-x-5 gap-y-2 border-t border-foreground/20 pt-6 text-sm md:justify-start">
-        <a
+        <SelectableLink
           href={GITHUB}
           target="_blank"
           rel="noreferrer"
-          className="text-foreground/70 underline-offset-4 hover:text-foreground hover:underline"
+          className="text-foreground/70 underline-offset-4 hover:text-foreground"
         >
           rxfy on GitHub
-        </a>
-        <a
+        </SelectableLink>
+        <SelectableLink
           href={NPM}
           target="_blank"
           rel="noreferrer"
-          className="text-foreground/70 underline-offset-4 hover:text-foreground hover:underline"
+          className="text-foreground/70 underline-offset-4 hover:text-foreground"
         >
           rxfy on npm
-        </a>
-        <a
+        </SelectableLink>
+        <SelectableLink
           href={DOCS}
           target="_blank"
           rel="noreferrer"
-          className="text-foreground/70 underline-offset-4 hover:text-foreground hover:underline"
+          className="text-foreground/70 underline-offset-4 hover:text-foreground"
         >
           rxfy documentation
-        </a>
+        </SelectableLink>
       </div>
     </BlogPanel>
   );

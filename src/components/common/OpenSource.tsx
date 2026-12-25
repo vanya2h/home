@@ -2,6 +2,7 @@ import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import { Package } from "lucide-react";
 import { useState } from "react";
 
+import { SelectableLink } from "@/components/common/DirectionalSelection";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { cn } from "@/lib/utils";
 
@@ -140,24 +141,24 @@ export function OpenSource() {
               ))}
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <a
+              <SelectableLink
                 href={active.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 border-b border-dashed border-foreground/50 pb-0.5 text-sm text-foreground transition-colors hover:border-foreground"
+                className="inline-flex items-center gap-2 border-b border-dashed border-foreground/50 pb-0.5 text-sm text-foreground transition-colors data-selected:border-transparent"
               >
                 <GitHubLogoIcon className="h-4 w-4" />
                 View on GitHub
-              </a>
-              <a
+              </SelectableLink>
+              <SelectableLink
                 href={`https://www.npmjs.com/package/${npmName}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 border-b border-dashed border-foreground/50 pb-0.5 text-sm text-foreground transition-colors hover:border-foreground"
+                className="inline-flex items-center gap-2 border-b border-dashed border-foreground/50 pb-0.5 text-sm text-foreground transition-colors data-selected:border-transparent"
               >
                 <Package className="h-4 w-4" />
                 View on npm
-              </a>
+              </SelectableLink>
             </div>
           </div>
         </div>
