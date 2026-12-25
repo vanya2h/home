@@ -1163,7 +1163,7 @@ const COMPONENT_DEFAULTS = {
     waveShuffleLimitEnabled: false,
   },
   // Inherit rather than hardcode: every char is coloured by an inline style, so a literal
-  // here would override whatever the surrounding element sets and break in one of the themes.
+  // here would override whatever the surrounding element sets.
   color: "currentColor",
   font: {
     fontFamily: "inherit",

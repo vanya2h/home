@@ -1,6 +1,5 @@
 import { BlogPanel } from "@/components/blog/BlogPanel";
 import { Button } from "@/components/ui/Button";
-import { useIsDark } from "@/hooks/useIsDark";
 
 const DOCS = "https://rxfy.vanya2h.me";
 const GETTING_STARTED = "https://rxfy.vanya2h.me/getting-started";
@@ -9,13 +8,12 @@ const NPM = "https://www.npmjs.com/package/rxfy";
 
 /** End-of-article promo for the rxfy library: logo, primary CTA, and quick links. */
 export function RxfyCallout() {
-  const isDark = useIsDark();
   return (
     <BlogPanel as="aside" className="mt-10">
       <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
         <div className="flex shrink-0 items-center justify-center rounded-2xl h-20 w-20">
           <img
-            src={isDark ? "/rxfy-mark-white.svg" : "/rxfy-mark.svg"}
+            src="/rxfy-mark-white.svg"
             alt="rxfy logo"
             width={48}
             height={48}

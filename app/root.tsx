@@ -1,13 +1,10 @@
-import { useEffect } from "react";
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { Route } from "./+types/root";
 import "./app.css";
 
 import { PageBackground } from "@/components/common/PageBackground";
-import { ThemeSwitch } from "@/components/ui/ThemeSwitch";
 import { buildMeta, siteUrlFromMatches } from "@/lib/seo";
 import { SITE } from "@/lib/site";
-import { followSystemTheme, THEME_INIT_SCRIPT } from "@/lib/theme";
 
 export async function loader({ context }: Route.LoaderArgs) {
   return {
@@ -27,16 +24,13 @@ export function meta({ matches }: Route.MetaArgs) {
 const GA_ID = import.meta.env.VITE_GA;
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  useEffect(followSystemTheme, []);
-
   return (
-    // The theme script below mutates this element before React hydrates.
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        {/* Must stay blocking and ahead of the stylesheet, so no wrong-theme frame paints. */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/* Keeps the page dark while the stylesheet is still loading. */}
+        <meta name="color-scheme" content="dark" />
         <Meta />
         <Links />
         {GA_ID && (
@@ -58,7 +52,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <PageBackground />
         {children}
-        <ThemeSwitch />
         <ScrollRestoration />
         <Scripts />
       </body>
