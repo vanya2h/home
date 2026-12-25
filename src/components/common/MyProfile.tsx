@@ -51,7 +51,7 @@ export function MyProfile() {
           <>
             I'm strong in <InlineBadge>system and codebase architecture</InlineBadge> and{" "}
             <InlineBadge>design engineering</InlineBadge>. I do my best work as a full-cycle individual contributor,
-            solving non-trivial problems and shipping working solutions to production.
+            solving problems (even non-trivial ones) and shipping working solutions to production.
           </>,
           <>
             I believe AI unlocks tremendous possibilities for creative people. What remains for humans is to organize
