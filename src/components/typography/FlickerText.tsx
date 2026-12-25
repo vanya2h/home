@@ -275,12 +275,9 @@ export const GlitchCharReveal = memo(function GlitchCharReveal(props: Partial<ty
     paragraphs.forEach((_, pi) => {
       const paraEntries = allWords.filter((w) => w.pi === pi);
       const measured = paraEntries
-        .map((w) => ({
-          globalWi: w.globalWi,
-          top: ghostRefs.current[w.globalWi]
-            ? Math.round(ghostRefs.current[w.globalWi]!.getBoundingClientRect().top)
-            : -1,
-        }))
+        // Measured within the paragraph, not the screen: a word above the top edge still has a line.
+        // Dropping it would empty `lineGroups` and cancel the enter animation on its first letter.
+        .map((w) => ({ globalWi: w.globalWi, top: ghostRefs.current[w.globalWi]?.offsetTop ?? -1 }))
         .filter((m) => m.top >= 0);
       const tops = [...new Set(measured.map((m) => m.top))].sort((a, b) => a - b);
       tops.forEach((top) => allLines.push(measured.filter((m) => m.top === top).map((m) => m.globalWi)));
@@ -343,7 +340,9 @@ export const GlitchCharReveal = memo(function GlitchCharReveal(props: Partial<ty
     if (enterPosition === "middle") threshold = 0.5;
     else if (enterPosition === "below") threshold = 1.0;
     const obs = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        // A quick scroll away and back can arrive as one batch; only the last entry is current.
+        const entry = entries[entries.length - 1];
         if (entry.isIntersecting) {
           if (!hasPlayedRef.current) {
             hasPlayedRef.current = true;
