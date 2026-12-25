@@ -1,5 +1,5 @@
 import { GitHubLogoIcon, LinkedInLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";
-import { Download, FileText, Send } from "lucide-react";
+import { CalendarDays, Download, FileText, Send } from "lucide-react";
 import React, { memo } from "react";
 import type { Route } from "./+types";
 
@@ -156,6 +156,14 @@ const HiJumbotronFull = memo(function HiJumbotronFull() {
             <AnchorUnderline href="https://linkedin.com/in/koryakovtsev" target="_blank">
               <LinkedInLogoIcon className="inline align-middle w-[1em] h-[1em] mr-1 mb-0.5" />
               LinkedIn
+            </AnchorUnderline>
+          </span>{" "}
+          ·{" "}
+          <span className="text-nowrap">
+            Meet me in{" "}
+            <AnchorUnderline href="https://cal.com/ivan.k/15min" target="_blank">
+              <CalendarDays className="inline align-middle w-[1em] h-[1em] mr-1 mb-0.5" />
+              Cal.com
             </AnchorUnderline>
           </span>{" "}
           ·{" "}

@@ -1,7 +1,7 @@
 import { createShaderProgram } from "@/lib/shaderProgram";
 
 /** Width of one line in CSS pixels. */
-export const LINE_WIDTH = 6;
+export const LINE_WIDTH = 4;
 
 /** Time a ring takes to grow from the centre to past the edges. */
 export const LOOP_MS = 9000;
@@ -21,6 +21,7 @@ uniform float uPhase;
 uniform vec2 uTextArea;
 
 const float LINE_WIDTH = ${LINE_WIDTH.toFixed(1)};
+const float RIPPLE = 30.0;  // width of one step of the slow ripple across the lines, in CSS pixels
 const float REACH = 1.35;  // how far a ring grows, in units of the shorter side
 
 // The lines are dimmed behind the text over them: uTextArea in the middle, and on wide screens the
@@ -69,7 +70,7 @@ void main() {
   vec2 size = uSize * vec2(LINE_WIDTH, 1.0);
   vec2 position = cell * vec2(LINE_WIDTH, 1.0);
 
-  float phase = uPhase + 0.16 * wave(line / 5.0) + 0.1 * hash(line + 71.0);
+  float phase = uPhase + 0.16 * wave(line * LINE_WIDTH / RIPPLE) + 0.1 * hash(line + 71.0);
   float distance = length(position) / min(size.x, size.y);
   vec3 light = vec3(
     rings(distance, phase),

@@ -26,6 +26,7 @@ const EMOJI: Record<string, React.ReactNode> = {
   "telegram.me": "💬",
   "t.me": "📈",
   "linkedin.com": "🤝",
+  "cal.com": "📅",
   "cryptorank.io": "🤑",
   "ethereum.org": ETHEREUM,
   "rxfy.vanya2h.me": "⚡",
