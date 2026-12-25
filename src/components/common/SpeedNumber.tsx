@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /** Fixed cell widths in em, so digits never nudge their neighbours. */
 const DIGIT_WIDTH = 0.64;
-const SEPARATOR_WIDTH = 0.3;
+const SEPARATOR_WIDTH = 0.4;
 /** How far a digit slides, in em, while the next one takes its place. */
 const DIGIT_TRAVEL = 0.6;
 
